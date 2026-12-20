@@ -6,9 +6,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Portfolio foundation for Data Science, Analytics, Machine Learning, and AI projects."
+      content="Anjana Kuruppuarachchi — Data Science & AI Professional. Portfolio showcasing Data Science, Machine Learning, Analytics, Business Intelligence, and Data Engineering."
     />
-    <title>Portfolio</title>
+    <title>Anjana Kuruppuarachchi — Data Science &amp; AI Portfolio</title>
+    <script>
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('portfolio-theme')
+          var theme = stored === 'dark' ? 'dark' : 'light'
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark')
+          } else {
+            document.documentElement.classList.remove('dark')
+          }
+          document.documentElement.style.colorScheme = theme
+        } catch (_err) {
+          document.documentElement.classList.remove('dark')
+          document.documentElement.style.colorScheme = 'light'
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

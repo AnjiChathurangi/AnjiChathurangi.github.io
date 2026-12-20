@@ -2,7 +2,7 @@
 
 ## Overview
 
-This repository implements a static, zero-cost personal portfolio website for a Data Science graduate targeting roles in Data Science, Data Analytics, Machine Learning, Data Engineering, Business Intelligence, and AI.
+This repository implements a static, zero-cost personal portfolio website for Anjana Kuruppuarachchi targeting roles in Data Science, Data Analytics, Machine Learning, Artificial Intelligence, Business Intelligence, and Data Engineering.
 
 - **Stack:** React 19, Vite 8, Tailwind CSS v4 (`@tailwindcss/vite`), React Router DOM v7 (`HashRouter`), Lucide React, Motion, Oxlint
 - **Hosting Model:** Static build compatible with GitHub Pages (`base: './'` + `HashRouter`, zero paid APIs, backends, or databases)
@@ -12,37 +12,117 @@ This repository implements a static, zero-cost personal portfolio website for a 
 
 ## Four-Day Development Roadmap
 
-### Day 1 — Phase 01: Project Foundation (Current Phase)
-- Configure Tailwind CSS v4 via `@tailwindcss/vite` while preserving React and Vite DevTools plugins.
-- Configure `base: './'` and `HashRouter` for GitHub Pages compatibility.
-- Remove Vite starter template assets and boilerplate CSS/JSX.
-- Establish scalable directory structure (`src/data/`, `src/components/`, `src/sections/`, `src/pages/`, `src/hooks/`, `src/utils/`, `public/images/`, `public/resume/`, `docs/`).
-- Create centralized JSDoc-documented data modules with neutral placeholders and empty arrays.
-- Implement minimal layout shell, routes (`/`, `/projects`, `/projects/:slug`, `*`), and HashRouter-safe section navigation.
-- Validate lint, production build, routing, and Tailwind CSS compilation.
+### Day 1 — Phase 01: Project Foundation (Completed)
+- Configured Tailwind CSS v4 via `@tailwindcss/vite` while preserving React and Vite DevTools plugins.
+- Configured `base: './'` and `HashRouter` for GitHub Pages compatibility.
+- Removed Vite starter template assets and boilerplate CSS/JSX.
+- Established scalable directory structure and JSDoc-documented data modules.
+- Implemented minimal layout shell, routes (`/`, `/projects`, `/projects/:slug`, `*`), and HashRouter-safe section navigation.
 
-### Day 2 — Visual Design System & Homepage Sections
-- Define design tokens (typography, color palette, spacing, light/dark surface support if desired) in `src/index.css` via `@theme`.
-- Build reusable UI components in `src/components/common/`.
-- Implement modular homepage sections under `src/sections/`:
-  - Hero
-  - About Me
-  - Technical Skills
-  - Professional Experience
-  - Education
-  - Featured Projects
-  - Research and Publications
-  - Certifications
-  - Volunteering
-  - Achievements
-  - Contact & Downloadable CV
+### Day 2 — Phase 02: Design System, Theme, Navigation, Footer & Hero (Completed)
+- Defined CSS-first Light (default) and Dark semantic design tokens and Tailwind CSS v4 `@theme inline` utilities in `src/index.css` (including accessible `--accent-foreground` contrast tokens and self-hosted font preparation for Space Grotesk and Inter).
+- Added pre-render theme initialization in `index.html` and implemented `ThemeContext` / `ThemeProvider` / `useTheme` with safe `localStorage` persistence and `color-scheme` syncing.
+- Wrapped the application in `<MotionConfig reducedMotion="user">` for OS reduced-motion compliance.
+- Created reusable accessible components (`Container`, `SectionHeading`, `ButtonLink`, `Badge`, `Card`, `ThemeToggle`, `SocialLinks`, `SkipLink`).
+- Redesigned `Navbar` (sticky scroll state, `AK` monogram, active route/section tracking, accessible mobile drawer with Escape-key focus restoration) and `Footer` (monogram, bio, quick links, verified social links, Oxlint-safe copyright year, back-to-top button).
+- Implemented `src/sections/HeroSection.jsx` with verified profile data, `AK` monogram portrait placeholder, CV unavailability guard, and restrained professional highlights strip.
+- Updated `HomePage`, `ProjectsPage`, `ProjectDetailPage`, and `NotFoundPage` to use semantic theme tokens.
 
-### Day 3 — Content Integration, Project Pages & Motion
-- Populate verified personal data in `src/data/` and local media assets under `public/images/` and `public/resume/`.
-- Build full `ProjectsPage` filtering/browsing and `ProjectDetailPage` presentation.
-- Add subtle, accessible Motion transitions while respecting reduced-motion preferences.
+### Day 2 — Phase 02.1 & 02.2: Theme Refinements (Completed)
+- Refined dark theme to a Midnight Navy & Champagne palette (`#111827` bg, `#202B38` surface, `#F5F2EB` warm ivory, `#C4CBD4` silver grey, `#D4B982` champagne gold, `#A8C5E5` muted blue, `#2A292E` warm charcoal portrait surface) while preserving Light theme unchanged.
+- Hid unavailable CV download CTA until `resumeAvailable` is enabled and configured `devtools.embeddedVisibility: 'hidden'`.
 
-### Day 4 — QA, Accessibility, Performance & Deployment Readiness
-- Audit responsive breakpoints, keyboard navigation, semantic landmarks, contrast, and metadata.
-- Expand `docs/MAINTENANCE.md` with final content and deployment instructions.
-- Verify production build (`npm run build` / `npm run preview`) and deploy static output to GitHub Pages.
+### Day 3 — Phase 03: Profile, Skills, Experience & Education Sections (Completed)
+- Implemented `src/sections/AboutSection.jsx` (editorial two-column bio + focus summary).
+- Implemented `src/sections/SkillsSection.jsx` (categorized grid consuming `src/data/skills.js` with optional icons and descriptions).
+- Implemented `src/sections/ExperienceSection.jsx` (timeline layout consuming `src/data/experience.js` with North Sails Sri Lanka internship details).
+- Implemented `src/sections/EducationSection.jsx` (academic specification layout consuming `src/data/education.js` with SLIIT BSc (Hons) IT — Data Science, Second Class Honours Upper Division, WGPA 3.43, Graduation 2026).
+- Integrated all four sections into `src/pages/HomePage.jsx` while preserving anchors for upcoming sections.
+
+
+### Phase 04: Project Showcase & Case Studies (Completed)
+
+#### Phase 04.1 — Project Data Configuration
+- Established a centralized, JSDoc-documented project data schema in `src/data/projects.js`.
+- Added 11 verified projects across eight technical categories.
+- Configured six featured projects with unique slugs and display ordering.
+- Added optional datasets, methodologies, architecture stages, metrics, publications, contributions, limitations, screenshots, and resource links.
+- Preserved simulation assumptions and distinguished simulated business outcomes from actual commercial results.
+
+#### Phase 04.2 — Featured Projects & Reusable Project Cards
+- Implemented reusable project cards and project cover components.
+- Implemented `FeaturedProjectsSection.jsx` and integrated it into the homepage.
+- Added responsive project grids and navigation to individual case studies.
+- Corrected navbar active-section tracking for featured projects.
+- Removed visible project status badges.
+- Preserved the approved Light and Midnight Navy & Champagne themes.
+
+#### Phase 04.3 — All Projects, Search & Filtering
+- Implemented the dedicated `/projects` route.
+- Added case-insensitive project search across project content and technologies.
+- Added category filtering, result counts, clear-filter functionality, and empty states.
+- Supported combined search and category filtering.
+
+#### Phase 04.4 — Detailed Project Case Studies
+- Implemented a reusable dynamic project detail page for all 11 projects.
+- Added conditional case study sections, project metrics, architecture flows, research publication information, technology stacks, and individual contributions.
+- Implemented reusable `ProjectCaseStudySection`, `ProjectMetrics`, `ProjectArchitecture`, `ProjectResources`, and `ProjectGallery` components.
+- Added related project recommendations based on shared categories and technologies.
+- Added missing-image fallbacks, resource visibility controls, unknown-project handling, and scroll reset on project navigation.
+- Preserved a single main accessibility landmark through `MainLayout`.
+
+#### Phase 04.5 — Validation & Documentation
+- Validated all 11 projects and six featured projects.
+- Verified unique slugs, unique display order, required fields, and category consistency.
+- Prepared individual project asset directories.
+- Validated HTTPS formatting for enabled external resources.
+- Completed 24 manual browser verification checks.
+- Verified responsive layouts, theme consistency, project navigation, search, filtering, and missing-content handling.
+- Passed Oxlint validation across 50 source files with zero errors and zero warnings.
+- Successfully generated the production build.
+- Prepared maintenance instructions for future project updates.
+
+**Outstanding content assets:**
+- Actual project cover images.
+- Project screenshots and visualizations.
+- Optional detailed architecture diagrams.
+- Additional verified repository and demonstration links.
+
+These assets can be added later without modifying the project page architecture.
+
+### Phase 05: Research, Publications & Volunteering (Planned)
+- Implement a dedicated research and publications section.
+- Present the IEEE research publication and individual research contribution.
+- Implement a volunteering and international experience section.
+- Present the AIESEC Global Classroom volunteering experience.
+- Integrate both sections into the homepage.
+
+### Phase 06: Certifications & Achievements (Planned)
+- Implement reusable certification and achievement components.
+- Add verified certifications, credentials, and achievements.
+- Support optional certificate images and verification links.
+
+### Phase 07: Contact & Downloadable CV (Planned)
+- Implement the contact section.
+- Configure verified professional contact information and social links.
+- Add the downloadable portfolio CV.
+- Add the professional profile photograph.
+
+### Phase 08: Visual Refinement & Content Polish (Planned)
+- Review visual consistency across all sections and routes.
+- Add available project images and supporting visual assets.
+- Refine spacing, typography, responsive layouts, and subtle animations.
+- Review professional wording and content accuracy.
+
+### Phase 09: Testing, Accessibility & SEO (Planned)
+- Perform comprehensive browser and responsive testing.
+- Review keyboard navigation, accessibility, and reduced-motion behavior.
+- Configure metadata, favicon, and social sharing information.
+- Review production bundle size and asset optimization.
+- Validate internal navigation and external resources.
+
+### Phase 10: GitHub Pages Deployment (Planned)
+- Configure automated GitHub Actions deployment.
+- Publish the production portfolio using GitHub Pages.
+- Validate the live website and direct project links.
+- Complete final deployment and maintenance documentation.

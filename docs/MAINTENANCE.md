@@ -1,66 +1,473 @@
 # Portfolio Maintenance Guide
 
-This document explains the centralized content architecture of the portfolio and how future updates are managed without editing layout or page components. (It will be expanded once the visual sections and content are finalized.)
+This document describes the centralized content architecture, design system, theme management, and update workflows for the portfolio. (It will be expanded further after the remaining content sections are implemented.)
 
 ---
 
-## 1. Centralized Data Architecture
+## 1. Design System & Semantic Tokens
 
-All portfolio content lives in `src/data/` as plain JavaScript exports with JSDoc type definitions, separated from React presentation components:
+Design tokens are defined in `src/index.css` using CSS custom properties on `:root` (Light theme default) and `.dark` (Dark theme), mapped into Tailwind CSS v4 utilities via `@theme inline`:
 
-| Module | Purpose |
-| :--- | :--- |
-| `src/data/siteConfig.js` | Site title, description, primary navigation routes, and homepage section IDs |
-| `src/data/profile.js` | Name, headline, target roles, location, summary, contact email, avatar/CV paths, social links |
-| `src/data/projects.js` | Array of portfolio projects (featured flag, `slug` for `/projects/:slug`, metadata, links) |
-| `src/data/experience.js` | Work, internship, and research experience entries |
-| `src/data/education.js` | Academic degrees, institutions, coursework, and dates |
-| `src/data/certifications.js` | Certifications, issuers, credential IDs/links, and certificate image paths |
-| `src/data/skills.js` | Categorized technical skills |
-| `src/data/publications.js` | Research papers, articles, abstracts, and publication links |
-| `src/data/volunteering.js` | Volunteering roles, organizations, descriptions, and optional images |
-| `src/data/achievements.js` | Awards, honors, and competition placements |
-| `src/data/index.js` | Barrel file re-exporting all data modules |
+- **Surfaces & Borders:** `--bg` (`bg-bg`), `--surface` (`bg-surface`), `--border` (`border-border`), `--accent-surface` (`bg-accent-surface`), `--portrait-surface` (`bg-portrait-surface`)
+- **Typography:** `--text-primary` (`text-text-primary`), `--text-secondary` (`text-text-secondary`), `--font-heading` (`Space Grotesk` + system fallback), `--font-sans` (`Inter` + system fallback), `--font-mono` (system monospace)
+- **Accents & Contrast:** `--accent` (`#4F46E5` light / `#D4B982` dark champagne gold), `--accent-hover` (`#4338CA` light / `#E5CCA0` dark), `--accent-secondary` / `--accent-cool` (`#4F46E5` light / `#A8C5E5` dark muted blue for technical labels & headlines), `--accent-foreground` (`#FFFFFF` light / `#171C24` dark to preserve CTA button contrast), `--success` (`#059669` light / `#6EE7B7` dark)
+- **Elevation, Spacing & Interaction:** `--shadow-xs`, `--shadow-sm`, `--shadow-md`, `--content-max-width`, `--focus-ring`, `--duration-fast/normal/slow`, `--z-sticky/drawer/skip`
+
+No external font CDN requests are made at runtime; commented `@font-face` blocks in `src/index.css` show where optional self-hosted `.woff2` files can be added later.
 
 ---
 
-## 2. Managing Static Assets & GitHub Pages Compatibility
+## 2. Theme Architecture
 
-Store local media files in `public/` subdirectories rather than importing large media directly into bundles:
-
-- `public/images/profile/` — Profile photos / avatars
-- `public/images/projects/` — Project thumbnails and screenshots
-- `public/images/certificates/` — Certificate previews
-- `public/images/volunteering/` — Volunteering photos
-- `public/resume/` — Downloadable CV / resume PDF
-
-### Asset Path Convention
-Because `vite.config.js` uses `base: './'` for flexible GitHub Pages hosting (supporting both user sites and `/<repo>/` project sites), **never hardcode leading-slash paths** like `/images/projects/demo.png` inside components or data files.
-
-- In data files, store paths relative to `public/`, e.g. `"images/projects/demo.png"`.
-- In components, resolve paths with `resolvePublicAsset(relativePath)` from `src/utils/assetPath.js`, which prepends `import.meta.env.BASE_URL`.
+- **Pre-render initialization (`index.html`):** An inline `<head>` script safely reads `localStorage.getItem('portfolio-theme')` inside `try/catch`, applies `.dark` and `colorScheme` before first paint when `'dark'` is stored, and defaults all first-time visitors or invalid values to `'light'`.
+- **Runtime state (`src/context/themeContext.js`, `src/context/ThemeProvider.jsx`, `src/hooks/useTheme.js`):** Keeps React state, document root class, `colorScheme`, and `localStorage` synchronized while gracefully handling restricted storage.
+- **Reduced motion:** `src/main.jsx` wraps the app in `<MotionConfig reducedMotion="user">`, and `src/index.css` sets CSS `@media (prefers-reduced-motion: reduce)` fallbacks.
 
 ---
 
-## 3. Routing & Homepage Section Navigation
+## 3. Reusable Components
+
+Core UI primitives in `src/components/common/`:
+
+- `Container` — Consistent `max-w-6xl` responsive content container
+- `SectionHeading` — Eyebrow, heading, and optional description hierarchy
+- `ButtonLink` — Unified internal route `<Link>`, external `<a>`, `<button>`, and disabled/unavailable states
+- `Badge` — Restrained technical/category tag (`neutral`, `accent`, `success`)
+- `Card` — Bordered surface container with restrained radius and shadow
+- `ThemeToggle` — Accessible `Sun`/`Moon` button with `aria-pressed` and 44px touch target
+- `SocialLinks` — Validates external URLs and renders safe links (`rel="noopener noreferrer"`), omitting invalid/empty entries
+- `SkipLink` — Moves keyboard focus and scrolls to `#main-content` programmatically without modifying `window.location.hash`
+
+---
+
+## 4. Routing & Homepage Section Navigation
 
 The app uses `HashRouter` so deep links and page refreshes work on GitHub Pages without server-side URL rewriting:
 
-- `/` — Homepage (single-page overview with scrollable sections)
-- `/projects` — Full projects index
-- `/projects/:slug` — Dedicated project detail view
-- `*` — 404 fallback page
+- `/` — `HomePage` (`HeroSection` + lightweight section anchors)
+- `/projects` — `ProjectsPage`
+- `/projects/:slug` — `ProjectDetailPage` (gracefully handles unknown slugs)
+- `*` — `NotFoundPage`
 
 ### HashRouter Section Navigation Rule
-Do **not** use `<a href="#section-id">` for homepage section links, because changing `window.location.hash` overwrites the `HashRouter` route (`#/`). Instead, use `useSectionNavigation()` from `src/hooks/useSectionNavigation.js`, which passes `{ state: { scrollTo: sectionId } }` through React Router and scrolls smoothly to the target element ID.
+Do **not** use `<a href="#section-id">` for homepage section links or skip links, as mutating `window.location.hash` conflicts with `HashRouter` routes (`#/`). Use `useSectionNavigation()` (`src/hooks/useSectionNavigation.js`), which passes `{ state: { scrollTo: sectionId } }` through React Router, and `SkipLink` (`src/components/common/SkipLink.jsx`), which calls `focus()` + `scrollIntoView()` programmatically.
 
 ---
 
-## 4. Routine Validation Commands
+## 5. Updating Profile, Portrait, CV & Social Links
 
-Run these checks after updating data or components:
+All personal content is stored in `src/data/profile.js`, `src/data/siteConfig.js`, and `src/data/education.js`:
 
-```sh
+### Updating Hero & About Content
+Edit `profile` in `src/data/profile.js`:
+- **Hero fields:** `fullName`, `eyebrow`, `headline`, `heroIntro`, `location`, `heroHighlights`.
+- **About fields:** `aboutEyebrow`, `aboutTitle`, `aboutParagraphs` (array of paragraphs; falls back to `summary`), `aboutHighlights` (`{ id, label, value }` rows), and `targetRoles`.
+
+### Adding or Removing Technical Skills
+Edit `skills` in `src/data/skills.js`. Each category object supports:
+- `id` (unique string), `category` (heading), `items` (array of technology strings)
+- Optional `icon` (`"code" | "analytics" | "ml" | "mlops" | "database" | "tools"`; falls back to a default icon) and optional `description`
+Empty categories or missing optional fields are safely skipped by `SkillsSection.jsx`.
+
+### Adding Professional Experience
+Edit `experience` in `src/data/experience.js`. Each entry supports:
+- Required/core: `id`, `organization`, `role`, `employmentType`, `location`, `startDate`
+- Optional: `endDate` (omit/leave empty if unknown; never invented), `summary`, `responsibilities` (array), `contributions` (array), `technologies` (array), `logoPath` (relative to `public/`), `logoAlt`, and `url` (`https://` link)
+`ExperienceSection.jsx` gracefully hides empty optional arrays, missing dates, and broken/empty logos.
+
+### Updating Education Details
+Edit `education` in `src/data/education.js`. Each entry supports:
+- Core: `id`, `institution`, `degree`, `fieldOfStudy`, `grade`, `wgpa`, `graduationYear`
+- Optional: `startYear`, `graduationDate`, `location`, `logoPath`, `logoAlt`, `coursework`, `highlights`, `researchProject`, `institutionUrl`
+Missing optional fields and empty arrays are omitted automatically by `EducationSection.jsx`.
+
+### Enabling the Profile Photograph
+1. Place the portrait image at `public/images/profile/profile.webp`.
+2. In `src/data/profile.js`, confirm `avatarPath: 'images/profile/profile.webp'` and set `avatarAvailable: true`.
+3. `HeroSection` resolves the path via `resolvePublicAsset()` (base-path compatible) and falls back to the `AK` monogram placeholder if `avatarAvailable` is `false` or loading fails.
+
+### Enabling the Downloadable CV
+1. Place the PDF at `public/resume/Anjana_Kuruppuarachchi_CV.pdf`.
+2. In `src/data/profile.js`, confirm `resumePath: 'resume/Anjana_Kuruppuarachchi_CV.pdf'` and set `resumeAvailable: true`.
+3. Until `resumeAvailable` is `true`, the Download CV button is hidden so no broken or disabled placeholder button is shown.
+
+### Updating Social Links
+Add or update entries in `profile.socialLinks` (`src/data/profile.js`):
+```js
+{ id: 'github', label: 'GitHub', url: 'https://github.com/AnjiChathurangi' }
+```
+Supported icon keys in `SocialLinks.jsx` include `github`, `linkedin`, and `email` (with `Globe` fallback). Entries with empty or non-`http(s)`/`mailto:` URLs are automatically omitted.
+
+---
+
+
+## 6. Project Showcase Architecture
+
+All project content is maintained in `src/data/projects.js`.
+
+The project showcase uses centralized data and reusable components rather than separate hardcoded pages for each project.
+
+### Project Routes
+
+- `/#/projects` — Complete project collection with search and filtering.
+- `/#/projects/:slug` — Individual project case study.
+- Unknown project slugs display a Project Not Found page.
+
+### Project Components
+
+Reusable components are located in `src/components/projects/`:
+
+- `ProjectCard.jsx` — Project summary card.
+- `ProjectCover.jsx` — Project cover image and fallback.
+- `ProjectFilters.jsx` — Project search and category filters.
+- `ProjectEmptyState.jsx` — Empty search results.
+- `ProjectCaseStudySection.jsx` — Reusable conditional case study section.
+- `ProjectMetrics.jsx` — Grouped project performance metrics.
+- `ProjectArchitecture.jsx` — Architecture stages and optional diagram.
+- `ProjectResources.jsx` — Repository, publication, and demonstration links.
+- `ProjectGallery.jsx` — Optional project screenshot gallery.
+
+Homepage featured projects are rendered by `src/sections/FeaturedProjectsSection.jsx`.
+
+The complete project listing and individual case studies are rendered by `src/pages/ProjectsPage.jsx` and `src/pages/ProjectDetailPage.jsx`.
+
+---
+
+## 7. Adding and Updating Projects
+
+### Core Project Fields
+
+Each project should include:
+
+- `slug` — Unique, URL-safe project identifier.
+- `title` — Full project title.
+- `summary` — Concise project card description.
+- `description` — Detailed project overview.
+- `category` — Primary technical category.
+- `categories` — All applicable technical categories.
+- `featured` — Whether the project appears on the homepage.
+- `displayOrder` — Unique project sorting order.
+- `icon` — Supported project icon identifier.
+- `tags` — Technologies, frameworks, and methods.
+- `highlights` — Key outcomes and project capabilities.
+
+Optional fields are documented in the `ProjectItem` JSDoc definition.
+
+### Featured Projects
+
+Set `featured: true` to display a project in the homepage project showcase.
+
+Use `displayOrder` to control the order of projects.
+
+Maintain a unique slug and display order for every project.
+
+### Project Categories
+
+Available categories are defined in `projectCategories`:
+
+- Data Science & Machine Learning
+- Data Analytics & Business Intelligence
+- Data Engineering
+- Artificial Intelligence & Research
+- IoT & Edge AI
+- UX & Data Visualization
+- Software & Web Development
+- MLOps
+
+A project may belong to multiple categories.
+
+The primary category must also appear in the project's `categories` array.
+
+### Detailed Case Study Content
+
+Optional case study fields include:
+
+- `problemStatement`
+- `objectives`
+- `dataset`
+- `methodology`
+- `architecture`
+- `keyFeatures`
+- `evaluation`
+- `metricGroups`
+- `assumptions`
+- `businessImpact`
+- `personalContribution`
+- `teamInformation`
+- `limitations`
+- `futureImprovements`
+- `publicationTitle`
+- `publicationVenue`
+- `doi`
+- `publicationUrl`
+- `architectureImagePath`
+- `screenshots`
+- `resources`
+
+Empty optional sections are automatically omitted.
+
+Do not invent performance metrics, project contributions, publication details, or deployment claims.
+
+Project status may be maintained internally in the data, but visible status badges are intentionally omitted.
+
+### Updating Project Metrics
+
+Metrics are grouped using the `metricGroups` array.
+
+Example:
+
+```js
+metricGroups: [
+  {
+    title: 'Model Performance',
+    description: 'Results from the held-out test dataset.',
+    metrics: [
+      { label: 'Accuracy', value: '77.15%' },
+      { label: 'Recall', value: '72.19%' },
+    ],
+  },
+],
+```
+
+Metric values are formatted strings and can contain percentages, financial values, numeric scores, or descriptive text.
+
+Simulated business outcomes must include appropriate descriptions and assumptions.
+
+---
+
+## 8. Project Images & Visual Assets
+
+Store project assets inside:
+
+```text
+public/images/projects/<project-slug>/
+```
+
+Recommended filenames:
+
+```text
+cover.webp
+architecture.webp
+dashboard.webp
+results.webp
+screenshot-01.webp
+screenshot-02.webp
+```
+
+Use optimized WebP images where practical.
+
+### Enabling a Project Cover Image
+
+1. Add the actual project image to its asset directory.
+2. Update the corresponding project in `src/data/projects.js`.
+3. Set the relative image path and accessible alternative text.
+4. Set `imageAvailable: true`.
+
+Example:
+
+```js
+imagePath: 'images/projects/expense-intelligence/cover.webp',
+imageAlt: 'Expense Intelligence System dashboard',
+imageAvailable: true,
+```
+
+When `imageAvailable` is false, a technical cover placeholder is displayed.
+
+If an enabled image fails to load, the interface falls back gracefully.
+
+### Adding Project Screenshots
+
+Populate the project's `screenshots` array.
+
+Example:
+
+```js
+screenshots: [
+  {
+    imagePath: 'images/projects/expense-intelligence/dashboard.webp',
+    alt: 'Financial overview dashboard showing expense patterns',
+    title: 'Financial Overview',
+    caption: 'Interactive transaction monitoring and financial analytics.',
+  },
+],
+```
+
+The gallery is hidden when no screenshots are configured.
+
+Images can be opened at full size in a separate browser tab.
+
+### Adding Architecture Diagrams
+
+Add the diagram to the project directory and configure:
+
+```js
+architectureImagePath:
+  'images/projects/expense-intelligence/architecture.webp',
+```
+
+The existing `architecture` array renders a high-level process flow independently of the image.
+
+### Asset Guidelines
+
+- Use actual project screenshots and diagrams.
+- Avoid exposing personal, customer, or confidential business information.
+- Remove credentials, API keys, tokens, and connection strings from screenshots.
+- Use descriptive alternative text.
+- Do not reference files that have not been added.
+- Keep asset paths relative to `public/`.
+- Resolve public assets using `resolvePublicAsset()`.
+
+---
+
+## 9. Project Resource Links
+
+Project links are configured through:
+
+- `repoUrl`
+- `repoEnabled`
+- `liveUrl`
+- `publicationUrl`
+- `resources`
+
+Example:
+
+```js
+resources: [
+  {
+    label: 'Frontend Repository',
+    url: 'https://github.com/username/repository',
+    type: 'github',
+    enabled: true,
+  },
+],
+```
+
+Supported resource types include:
+
+- `github`
+- `publication`
+- `demo`
+- `documentation`
+
+Other resource types use a generic external-link icon.
+
+Resource links must use valid HTTP or HTTPS URLs.
+
+Duplicate resource URLs are omitted.
+
+Set `repoEnabled: false` to hide a primary repository link.
+
+Set `enabled: false` to hide an individual resource.
+
+Disabled links must not be displayed in the public interface.
+
+### Repository Security
+
+Before enabling a repository link:
+
+- Review the repository for exposed credentials.
+- Check environment files and configuration files.
+- Remove sensitive information from source code.
+- Rotate any exposed credentials.
+- Review repository history where necessary.
+
+The Wedding Planning System backend repository link remains disabled pending a security review.
+
+Hiding a repository link does not make the repository private or remove its URL from the compiled project data.
+
+---
+
+## 10. Related Projects
+
+Related projects are selected automatically using:
+
+- Shared project categories.
+- Shared technologies.
+- Project display order as a tie-breaker.
+
+A maximum of three related projects is displayed.
+
+The current project is excluded from its own recommendations.
+
+---
+
+## 11. Validation & Maintenance Workflow
+
+After updating project content:
+
+1. Confirm required fields are populated.
+2. Confirm project slugs and display orders are unique.
+3. Confirm categories are valid.
+4. Verify all configured image files exist.
+5. Verify enabled external links are accessible.
+6. Test the homepage and All Projects page.
+7. Test the affected project detail pages.
+8. Verify both Light and Dark themes.
+9. Check responsive layouts and keyboard navigation.
+10. Run lint and production build.
+
+```powershell
 npm run lint
 npm run build
 ```
+
+To inspect the production build locally:
+
+```powershell
+npm run preview
+```
+
+To inspect repository changes:
+
+```powershell
+git status --short
+git diff --stat
+```
+
+---
+
+## 12. Current Status & Verification
+
+### Completed Development Phases
+
+- Phase 01 — Project Foundation.
+- Phase 02 — Design System, Theme, Navigation, Footer & Hero.
+- Phase 02.1 & 02.2 — Theme Refinements.
+- Phase 03 — Profile, Skills, Experience & Education.
+- Phase 04 — Project Showcase & Case Studies.
+
+### Phase 04 Validation Results
+
+| Validation | Result |
+|---|---|
+| Total projects | 11 |
+| Featured projects | 6 |
+| Project categories | 8 |
+| Duplicate slugs | 0 |
+| Duplicate display orders | 0 |
+| Required project data | Passed |
+| Enabled resource URL format | Passed |
+| Manual browser checks | 24/24 passed |
+| Source files linted | 50 |
+| Lint warnings | 0 |
+| Lint errors | 0 |
+| Production build | Passed |
+| Build duration | 986 ms |
+| Main JavaScript bundle | 476.27 kB |
+| Compressed main JavaScript | 149.91 kB |
+| CSS bundle | 40.71 kB |
+| Compressed CSS | 7.88 kB |
+
+### Outstanding Work
+
+- Add actual project cover images and screenshots.
+- Add professional profile photograph.
+- Add downloadable CV.
+- Add remaining homepage content sections.
+- Perform final accessibility and SEO review.
+- Verify external resource availability and repository security.
+- Deploy the portfolio to GitHub Pages.
+
+### Next Development Phase
+
+Phase 05 — Research, Publications & Volunteering.

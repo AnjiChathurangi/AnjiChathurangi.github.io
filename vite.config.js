@@ -8,6 +8,8 @@ export default defineConfig({
   devtools: {
     // Remove this `apply` property to enable devtools for build as well
     apply: 'serve',
+    // Hide embedded floating dock by default while preserving auth and DevTools features
+    embeddedVisibility: 'hidden',
   },
   plugins: [react(), tailwindcss()],
 })

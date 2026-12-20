@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { ButtonLink } from '../components/common/ButtonLink'
 import { Container } from '../components/common/Container'
 
 /**
@@ -6,26 +6,22 @@ import { Container } from '../components/common/Container'
  */
 export function NotFoundPage() {
   return (
-    <Container className="py-16">
-      <div className="space-y-3">
-        <p className="font-mono text-sm text-slate-500">404</p>
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">Page Not Found</h1>
-        <p className="text-sm text-slate-600">
+    <Container className="py-16 sm:py-24">
+      <div className="max-w-lg space-y-4">
+        <p className="font-mono text-sm font-medium text-accent">404</p>
+        <h1 className="text-3xl font-bold tracking-tight text-text-primary sm:text-4xl">
+          Page Not Found
+        </h1>
+        <p className="text-sm leading-relaxed text-text-secondary sm:text-base">
           The requested route does not exist in this portfolio application.
         </p>
-        <div className="flex flex-wrap gap-4 pt-2">
-          <Link
-            to="/"
-            className="text-sm font-medium text-slate-800 underline underline-offset-4 hover:text-slate-950"
-          >
+        <div className="flex flex-wrap gap-3 pt-2">
+          <ButtonLink to="/" variant="primary" size="sm">
             Return to Home
-          </Link>
-          <Link
-            to="/projects"
-            className="text-sm font-medium text-slate-600 underline underline-offset-4 hover:text-slate-900"
-          >
+          </ButtonLink>
+          <ButtonLink to="/projects" variant="secondary" size="sm">
             Browse Projects
-          </Link>
+          </ButtonLink>
         </div>
       </div>
     </Container>
