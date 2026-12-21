@@ -90,7 +90,42 @@ This repository implements a static, zero-cost personal portfolio website for An
 
 These assets can be added later without modifying the project page architecture.
 
-### Phase 05: Research, Publications & Volunteering (Planned)
+
+### Phase 05: Research, Publications & Volunteering (Completed)
+
+#### Phase 05.1 — Content & Data Configuration
+- Extended the centralized publication and volunteering data schemas.
+- Added IEEE ICHORA 2026 research publication details, DOI, research keywords, and supervisor information.
+- Distinguished individual reinforcement learning contributions from collaborative research contributions.
+- Added AIESEC Global Classroom international volunteering experience in Hyderabad, India.
+- Configured optional research images and volunteering photograph galleries.
+
+#### Phase 05.2 — Research & Publications Section
+- Implemented `src/sections/ResearchSection.jsx`.
+- Added publication metadata, research summary, individual contribution, research areas, and supervisor information.
+- Added external publication navigation and internal research case study navigation.
+- Implemented optional research image rendering with missing-image handling.
+
+#### Phase 05.3 — Volunteering & International Experience
+- Implemented `src/sections/VolunteeringSection.jsx`.
+- Added volunteering program details, placement institution, location, dates, and duration.
+- Added contribution areas, educational focus areas, professional skills, and personal development reflection.
+- Implemented optional photograph gallery with full-size image navigation and missing-image handling.
+
+#### Phase 05.4 — Integration & Validation
+- Integrated Research and Volunteering sections into `HomePage.jsx`.
+- Removed corresponding upcoming-section placeholders.
+- Preserved existing HashRouter-safe navigation and semantic theme tokens.
+- Completed all 20 manual browser verification checks.
+- Passed Oxlint validation across 52 source files with zero errors and zero warnings.
+- Successfully generated the production build in 990 ms.
+- Implemented both sections without additional dependencies.
+
+**Outstanding content assets:**
+- Research publication or conference photographs.
+- Volunteering cover photograph.
+- Additional approved volunteering photographs.
+
 - Implement a dedicated research and publications section.
 - Present the IEEE research publication and individual research contribution.
 - Implement a volunteering and international experience section.

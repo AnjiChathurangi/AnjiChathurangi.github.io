@@ -468,6 +468,159 @@ git diff --stat
 - Verify external resource availability and repository security.
 - Deploy the portfolio to GitHub Pages.
 
+
+---
+
+## 13. Research & Publications
+
+Research publication content is maintained in `src/data/publications.js` and rendered by `src/sections/ResearchSection.jsx`.
+
+### Publication Fields
+
+Core fields:
+
+- `id` — Unique publication identifier.
+- `title` — Full publication title.
+- `abstract` — Portfolio-friendly research summary.
+- `url` — Publication or DOI URL.
+
+Optional fields:
+
+- `publisher`
+- `venue`
+- `year`
+- `type`
+- `doi`
+- `contribution`
+- `supervisors`
+- `keywords`
+- `projectSlug`
+- `imagePath`
+- `imageAlt`
+- `imageAvailable`
+
+### Research Content Guidelines
+
+- Preserve the official publication title and DOI.
+- Distinguish individual contributions from collaborative research outcomes.
+- Do not invent research metrics or publication details.
+- Use `projectSlug` to connect a publication to its existing project case study.
+- Ensure the related project slug exists in `src/data/projects.js`.
+
+### Adding Research Images
+
+Store research images in:
+
+`public/images/research/`
+
+The current publication image path is:
+
+`images/research/ichora-2026.webp`
+
+After adding the actual image, set `imageAvailable: true`.
+
+Missing or unavailable images are omitted automatically.
+
+---
+
+## 14. Volunteering & International Experience
+
+Volunteering content is maintained in `src/data/volunteering.js` and rendered by `src/sections/VolunteeringSection.jsx`.
+
+### Volunteering Fields
+
+Core fields:
+
+- `id`
+- `role`
+- `organization`
+- `startDate`
+- `endDate`
+- `description`
+
+Optional fields:
+
+- `program`
+- `hostOrganization`
+- `institution`
+- `location`
+- `duration`
+- `activities`
+- `learningAreas`
+- `skills`
+- `reflection`
+- `imagePath`
+- `imageAlt`
+- `imageAvailable`
+- `photos`
+
+### Contribution Activities
+
+Each activity supports a title, description, and icon identifier.
+
+Supported icon identifiers:
+
+- `monitor`
+- `code`
+- `graduation`
+- `users`
+
+Unsupported identifiers use the default HeartHandshake icon.
+
+### Adding Volunteering Photographs
+
+Store photographs in:
+
+`public/images/volunteering/<experience-id>/`
+
+For the Global Classroom experience:
+
+`public/images/volunteering/global-classroom-hyderabad/`
+
+Enable the cover image by setting `imageAvailable: true` after adding the corresponding file.
+
+Additional photographs can be configured through the `photos` array. Each photograph supports:
+
+- `imagePath`
+- `alt`
+- `caption`
+
+The gallery is omitted when no photographs are configured.
+
+Only publish photographs with appropriate permission, particularly photographs containing school students.
+
+---
+
+## 15. Phase 05 Validation & Current Status
+
+### Validation Results
+
+| Validation | Result |
+|---|---|
+| Research publications | 1 |
+| Volunteering experiences | 1 |
+| Volunteering contribution areas | 4 |
+| Manual browser checks | 20/20 passed |
+| Source files linted | 52 |
+| Lint warnings | 0 |
+| Lint errors | 0 |
+| Production build | Passed |
+| Build duration | 990 ms |
+| Main JavaScript bundle | 492.49 kB |
+| Compressed main JavaScript | 153.19 kB |
+| CSS bundle | 41.87 kB |
+| Compressed CSS | 8.03 kB |
+
+### Completed Phases
+
+- Phase 01 — Project Foundation.
+- Phase 02 — Design System, Theme, Navigation, Footer & Hero.
+- Phase 02.1 & 02.2 — Theme Refinements.
+- Phase 03 — Profile, Skills, Experience & Education.
+- Phase 04 — Project Showcase & Case Studies.
+- Phase 05 — Research, Publications & Volunteering.
+
 ### Next Development Phase
 
-Phase 05 — Research, Publications & Volunteering.
+Phase 06 — Certifications & Achievements.
+
