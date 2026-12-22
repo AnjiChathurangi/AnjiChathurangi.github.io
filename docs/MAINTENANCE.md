@@ -620,7 +620,123 @@ Only publish photographs with appropriate permission, particularly photographs c
 - Phase 04 — Project Showcase & Case Studies.
 - Phase 05 — Research, Publications & Volunteering.
 
+
+---
+
+## 16. Certifications & Professional Development
+
+Certification content is maintained in `src/data/certifications.js` and rendered by `src/sections/CertificationsSection.jsx`.
+
+### Core Fields
+
+- `id`
+- `title`
+- `issuer`
+- `issueDate`
+- `category`
+- `type`
+- `displayOrder`
+
+### Optional Fields
+
+- `expiryDate`
+- `credentialId`
+- `credentialUrl`
+- `certificatePath`
+- `logoPath`
+- `logoAvailable`
+- `imagePath`
+- `imageAvailable`
+- `description`
+- `skills`
+
+### Adding New Certifications
+
+1. Add a new object to the certifications array.
+2. Assign a unique identifier and display order.
+3. Include the official credential title and issuing organization.
+4. Add verified credential URLs where available.
+5. Add PDF certificates to `public/certificates/` when appropriate.
+6. Configure optional logos and certificate images.
+7. Run lint and production build validation.
+
+The certification count and institution count update automatically.
+
+The first six credentials are displayed initially, with an expandable control for additional credentials.
+
+### Certificate Assets
+
+PDF certificates are stored in:
+
+`public/certificates/`
+
+Institution logos are stored in:
+
+`public/images/certificates/logos/`
+
+Enable `logoAvailable` only after adding the corresponding image.
+
+Enable `imageAvailable` only after adding an actual certificate preview image.
+
+All assets under `public/` become publicly accessible after deployment. Review certificates for sensitive information before publishing.
+
+---
+
+## 17. Achievements & Recognition
+
+Achievement content is maintained in `src/data/achievements.js` and rendered by `src/sections/AchievementsSection.jsx`.
+
+### Core Fields
+
+- `id`
+- `title`
+- `issuer`
+- `date`
+- `description`
+- `category`
+- `icon`
+- `displayOrder`
+
+### Optional Fields
+
+- `evidence`
+- `url`
+- `projectSlug`
+- `sectionId`
+
+### Supported Icons
+
+- `award`
+- `graduation`
+- `book`
+- `trophy`
+
+Unsupported icon identifiers use the default Award icon.
+
+### Achievement Guidelines
+
+- Include only confirmed achievements.
+- Do not invent award dates, rankings, or academic results.
+- Supporting evidence may be described without publishing private documents.
+- Ensure related project slugs and homepage section identifiers exist.
+
+Dean's List recognition is supported by the official academic transcript, which is not published on the portfolio.
+
+---
+
+## 18. Phase 06 Validation
+
+- Total credentials: 9
+- Issuing institutions: 3
+- Digital credentials: 6
+- PDF certificates: 3
+- Credential verification URLs: 7
+- Academic and research achievements: 3
+- Manual browser verification: 22/22 passed
+- Additional dependencies: None
+
 ### Next Development Phase
 
-Phase 06 — Certifications & Achievements.
+Phase 07 - Contact, Professional Photograph & Downloadable CV.
+
 

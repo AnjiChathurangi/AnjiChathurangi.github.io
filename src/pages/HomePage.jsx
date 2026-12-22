@@ -1,12 +1,17 @@
 
 import { useEffect } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import {
+  useLocation,
+  useNavigate,
+} from 'react-router-dom'
 
 import { Container } from '../components/common/Container'
 import { siteConfig } from '../data'
 import { scrollToSectionElement } from '../hooks/useSectionNavigation'
 
 import { AboutSection } from '../sections/AboutSection'
+import { AchievementsSection } from '../sections/AchievementsSection'
+import { CertificationsSection } from '../sections/CertificationsSection'
 import { EducationSection } from '../sections/EducationSection'
 import { ExperienceSection } from '../sections/ExperienceSection'
 import { FeaturedProjectsSection } from '../sections/FeaturedProjectsSection'
@@ -23,12 +28,16 @@ const IMPLEMENTED_SECTION_IDS = new Set([
   'education',
   'featured-projects',
   'research',
+  'certifications',
+  'achievements',
   'volunteering',
 ])
 
-const UPCOMING_SECTIONS = siteConfig.homeSections.filter(
-  (item) => !IMPLEMENTED_SECTION_IDS.has(item.sectionId),
-)
+const UPCOMING_SECTIONS =
+  siteConfig.homeSections.filter(
+    (item) =>
+      !IMPLEMENTED_SECTION_IDS.has(item.sectionId),
+  )
 
 /**
  * Homepage containing implemented portfolio sections
@@ -62,6 +71,8 @@ export function HomePage() {
       <EducationSection />
       <FeaturedProjectsSection />
       <ResearchSection />
+      <CertificationsSection />
+      <AchievementsSection />
       <VolunteeringSection />
 
       {UPCOMING_SECTIONS.length > 0 && (

@@ -132,10 +132,41 @@ These assets can be added later without modifying the project page architecture.
 - Present the AIESEC Global Classroom volunteering experience.
 - Integrate both sections into the homepage.
 
-### Phase 06: Certifications & Achievements (Planned)
-- Implement reusable certification and achievement components.
-- Add verified certifications, credentials, and achievements.
-- Support optional certificate images and verification links.
+
+### Phase 06: Certifications & Achievements (Completed)
+
+#### Phase 06.1 — Content & Data Configuration
+- Extended the centralized certification and achievement data schemas.
+- Added nine credentials from DataExpert.io, SLIIT, and the University of Moratuwa.
+- Configured six DataExpert.io digital credential links and the University of Moratuwa verification link.
+- Added three original PDF certificates.
+- Added Dean's List recognition, Second Class Honours (Upper Division), and IEEE research publication achievements.
+
+#### Phase 06.2 — Certifications Section
+- Implemented `src/sections/CertificationsSection.jsx`.
+- Added responsive certification cards with issuer details, categories, issue dates, credential IDs, and technical skills.
+- Implemented certificate viewing and external credential verification.
+- Added dynamic credential and institution counts.
+- Implemented expandable certification display with six initially visible credentials.
+- Added optional institution logos and certificate image previews with graceful fallbacks.
+
+#### Phase 06.3 — Achievements Section
+- Implemented `src/sections/AchievementsSection.jsx`.
+- Added three academic and research recognition cards.
+- Included Dean's List recognition documented in the official academic transcript.
+- Added related education, publication, and project navigation.
+
+#### Phase 06.4 — Integration & Validation
+- Integrated both sections into `HomePage.jsx`.
+- Removed corresponding upcoming-section placeholders.
+- Preserved responsive layouts and Light/Dark theme compatibility.
+- Completed all 22 manual browser verification checks.
+- Implemented both sections without additional dependencies.
+
+**Outstanding assets:**
+- Optional institution logos.
+- Optional certificate preview images.
+
 
 ### Phase 07: Contact & Downloadable CV (Planned)
 - Implement the contact section.
