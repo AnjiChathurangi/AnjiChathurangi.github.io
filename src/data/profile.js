@@ -89,12 +89,12 @@ export const profile = {
       value: 'Sri Lanka',
     },
   ],
-  email: '',
+  email: 'anjana.chathurangi1027@gmail.com',
   avatarPath: 'images/profile/profile.webp',
-  avatarAvailable: false,
+  avatarAvailable: true,
   avatarAlt: 'Portrait of Anjana Kuruppuarachchi',
   resumePath: 'resume/Anjana_Kuruppuarachchi_CV.pdf',
-  resumeAvailable: false,
+  resumeAvailable: true,
   heroHighlights: [
     {
       id: 'degree',
@@ -113,6 +113,11 @@ export const profile = {
     },
   ],
   socialLinks: [
+    {
+      id: 'linkedin',
+      label: 'LinkedIn',
+      url: 'https://www.linkedin.com/in/anjana-kuruppuarachchi',
+    },
     {
       id: 'github',
       label: 'GitHub',
