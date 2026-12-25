@@ -20,7 +20,7 @@ export function Footer() {
   }
 
   return (
-    <footer className="border-t border-border bg-surface py-10 text-sm text-text-secondary">
+    <footer className="border-t border-border bg-footer py-10 text-sm text-text-secondary">
       <Container className="space-y-8">
         <div className="grid gap-8 md:grid-cols-12 md:items-start">
           {/* Identity & concise description */}
@@ -85,7 +85,7 @@ export function Footer() {
             type="button"
             onClick={handleBackToTop}
             aria-label="Back to top"
-            className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-bg px-3.5 py-2 text-xs font-medium text-text-secondary transition-colors hover:border-accent hover:bg-accent-surface hover:text-text-primary"
+            className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-surface px-3.5 py-2 text-xs font-medium text-text-secondary transition-colors hover:border-accent hover:bg-accent-surface hover:text-text-primary dark:bg-bg"
           >
             <span>Back to top</span>
             <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />

@@ -38,8 +38,8 @@ export const experience = [
     ],
     contributions: [],
     technologies: ['Power BI', 'Excel'],
-    logoPath: '',
-    logoAlt: '',
+    logoPath: 'images/experience/north-sails.webp',
+    logoAlt: 'North Sails Sri Lanka logo',
     url: '',
   },
 ]

@@ -5,6 +5,7 @@ import {
   useNavigate,
 } from 'react-router-dom'
 
+import { useDocumentMetadata } from '../hooks/useDocumentMetadata'
 import { scrollToSectionElement } from '../hooks/useSectionNavigation'
 
 import { AboutSection } from '../sections/AboutSection'
@@ -27,6 +28,8 @@ import { VolunteeringSection } from '../sections/VolunteeringSection'
 export function HomePage() {
   const location = useLocation()
   const navigate = useNavigate()
+
+  useDocumentMetadata()
 
   useEffect(() => {
     const targetSection = location.state?.scrollTo

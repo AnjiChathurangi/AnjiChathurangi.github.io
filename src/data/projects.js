@@ -311,6 +311,9 @@ export const projects = [
 
         imageAvailable: false,
 
+        architectureImagePath:
+            'images/projects/customer-retention-intelligence/architecture.png',
+
         repoUrl:
             'https://github.com/AnjiChathurangi/customer-retention-intelligence',
 
@@ -461,6 +464,8 @@ export const projects = [
         imagePath: 'images/projects/expense-intelligence/cover.webp',
         imageAlt: 'Expense Intelligence System dashboard',
         imageAvailable: false,
+        architectureImagePath:
+            'images/projects/expense-intelligence/architecture.png',
         screenshots: [],
     },
 
@@ -567,9 +572,36 @@ export const projects = [
         imagePath:
             'images/projects/adaptive-intelligent-tutoring/cover.webp',
 
-        imageAlt: 'Adaptive Intelligent Tutoring System architecture',
+        imageAlt: 'Adaptive Intelligent Tutoring System',
         imageAvailable: false,
-        screenshots: [],
+        architectureImagePath:
+            'images/projects/adaptive-intelligent-tutoring/architecture.png',
+        screenshots: [
+            {
+                imagePath:
+                    'images/projects/adaptive-intelligent-tutoring/screenshots/screenshot-01.webp',
+                alt: 'Adaptive Intelligent Tutoring System interface screenshot 1',
+                title: 'Adaptive Learning Workspace',
+            },
+            {
+                imagePath:
+                    'images/projects/adaptive-intelligent-tutoring/screenshots/screenshot-02.webp',
+                alt: 'Adaptive Intelligent Tutoring System interface screenshot 2',
+                title: 'Emotion-Aware Engagement Monitoring',
+            },
+            {
+                imagePath:
+                    'images/projects/adaptive-intelligent-tutoring/screenshots/screenshot-03.webp',
+                alt: 'Adaptive Intelligent Tutoring System interface screenshot 3',
+                title: 'Instructional Decision & Content Generation',
+            },
+            {
+                imagePath:
+                    'images/projects/adaptive-intelligent-tutoring/screenshots/screenshot-04.webp',
+                alt: 'Adaptive Intelligent Tutoring System interface screenshot 4',
+                title: 'Learner Progress & Analytics View',
+            },
+        ],
     },
 
     // =========================================================
@@ -689,7 +721,34 @@ export const projects = [
 
         imageAlt: 'Smart Micro-Greenhouse IoT monitoring system',
         imageAvailable: false,
-        screenshots: [],
+        architectureImagePath:
+            'images/projects/smart-micro-greenhouse/architecture.png',
+        screenshots: [
+            {
+                imagePath:
+                    'images/projects/smart-micro-greenhouse/screenshots/screenshot-01.webp',
+                alt: 'Smart Micro-Greenhouse Monitoring System screenshot 1',
+                title: 'Micro-Greenhouse Hardware & Sensor Setup',
+            },
+            {
+                imagePath:
+                    'images/projects/smart-micro-greenhouse/screenshots/screenshot-02.webp',
+                alt: 'Smart Micro-Greenhouse Monitoring System screenshot 2',
+                title: 'Environmental Telemetry & Control View',
+            },
+            {
+                imagePath:
+                    'images/projects/smart-micro-greenhouse/screenshots/screenshot-03.webp',
+                alt: 'Smart Micro-Greenhouse Monitoring System screenshot 3',
+                title: 'Disease Classification & Plant Health View',
+            },
+            {
+                imagePath:
+                    'images/projects/smart-micro-greenhouse/screenshots/screenshot-04.webp',
+                alt: 'Smart Micro-Greenhouse Monitoring System screenshot 4',
+                title: 'System Output & Monitoring Interface',
+            },
+        ],
     },
 
     // =========================================================
@@ -771,7 +830,34 @@ export const projects = [
 
         imageAlt: 'Smart greenhouse visual analytics dashboard',
         imageAvailable: false,
-        screenshots: [],
+        architectureImagePath:
+            'images/projects/smart-greenhouse-visual-analytics/architecture.png',
+        screenshots: [
+            {
+                imagePath:
+                    'images/projects/smart-greenhouse-visual-analytics/screenshots/screenshot-01.webp',
+                alt: 'Smart Greenhouse Visual Analytics Dashboard screenshot 1',
+                title: 'Executive Environmental Overview',
+            },
+            {
+                imagePath:
+                    'images/projects/smart-greenhouse-visual-analytics/screenshots/screenshot-02.webp',
+                alt: 'Smart Greenhouse Visual Analytics Dashboard screenshot 2',
+                title: 'Sensor Trend & Stability Analysis',
+            },
+            {
+                imagePath:
+                    'images/projects/smart-greenhouse-visual-analytics/screenshots/screenshot-03.webp',
+                alt: 'Smart Greenhouse Visual Analytics Dashboard screenshot 3',
+                title: 'Plant Health & Alert Breakdown',
+            },
+            {
+                imagePath:
+                    'images/projects/smart-greenhouse-visual-analytics/screenshots/screenshot-04.webp',
+                alt: 'Smart Greenhouse Visual Analytics Dashboard screenshot 4',
+                title: 'Interactive Filtering & Drill-Down',
+            },
+        ],
     },
 
     // =========================================================
@@ -868,6 +954,8 @@ export const projects = [
 
         imageAlt: 'Sales data warehouse and business intelligence solution',
         imageAvailable: false,
+        architectureImagePath:
+            'images/projects/sales-data-warehouse-bi/architecture.png',
         screenshots: [],
     },
 
@@ -963,6 +1051,8 @@ export const projects = [
 
         imageAlt: 'Hybrid product recommendation system',
         imageAvailable: false,
+        architectureImagePath:
+            'images/projects/product-recommendation-system/architecture.png',
         screenshots: [],
     },
 
@@ -1056,6 +1146,8 @@ export const projects = [
 
         imageAlt: 'Road traffic accident severity prediction project',
         imageAvailable: false,
+        architectureImagePath:
+            'images/projects/road-traffic-accident-severity/architecture.png',
         screenshots: [],
     },
 
@@ -1150,6 +1242,9 @@ export const projects = [
             },
         ],
 
+        architectureImagePath:
+            'images/projects/wedding-planning-system/architecture.png',
+
         screenshots: [],
     },
 
@@ -1221,6 +1316,9 @@ export const projects = [
 
         imageAlt: 'StockFlow Java web application',
         imageAvailable: false,
+
+        architectureImagePath:
+            'images/projects/stock-management-system/architecture.png',
 
         repoUrl:
             'https://github.com/AnjiChathurangi/StockManagementSystem',
@@ -1298,6 +1396,9 @@ export const projects = [
 
         imageAlt: 'Online Examination System for Employees',
         imageAvailable: false,
+
+        architectureImagePath:
+            'images/projects/online-examination-system/architecture.png',
 
         repoUrl:
             'https://github.com/AnjiChathurangi/Online-Examination-System-for-Employees',

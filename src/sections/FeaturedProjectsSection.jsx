@@ -65,7 +65,7 @@ export function FeaturedProjectsSection() {
         <section
             id="featured-projects"
             aria-labelledby="featured-projects-heading"
-            className="scroll-mt-20 border-y border-border bg-surface py-section lg:py-section-lg"
+            className="scroll-mt-20 border-y border-border bg-section-alt py-section lg:py-section-lg"
         >
             <Container>
                 {/* Section heading */}

@@ -6,7 +6,7 @@ import { Card } from '../components/common/Card'
 import { Container } from '../components/common/Container'
 import { SocialLinks } from '../components/common/SocialLinks'
 import { profile, siteConfig } from '../data'
-import { resolvePublicAsset } from '../utils/assetPath'
+import { isPublicImageAvailable, resolvePublicAsset } from '../utils/assetPath'
 
 /**
  * Phase 02 Hero section featuring two-column introduction, CTA hierarchy,
@@ -16,7 +16,7 @@ export function HeroSection() {
   const [imageFailed, setImageFailed] = useState(false)
 
   const showPortraitImage =
-    Boolean(profile.avatarAvailable) && Boolean(profile.avatarPath) && !imageFailed
+    isPublicImageAvailable(profile.avatarPath) && !imageFailed
   const portraitSrc = showPortraitImage ? resolvePublicAsset(profile.avatarPath) : ''
   const resumeHref =
     profile.resumeAvailable && profile.resumePath ? resolvePublicAsset(profile.resumePath) : ''
@@ -98,7 +98,7 @@ export function HeroSection() {
             transition={{ duration: 0.4, delay: 0.08, ease: 'easeOut' }}
             className="mx-auto w-full max-w-xs sm:max-w-sm lg:col-span-5 lg:max-w-none"
           >
-            <div className="relative rounded-xl border border-border bg-surface p-3 shadow-sm">
+            <div className="relative rounded-xl border border-border bg-surface p-3 shadow-card">
               <div
                 className="relative aspect-[4/5] overflow-hidden rounded-lg border border-border bg-portrait-surface"
               >
@@ -106,6 +106,8 @@ export function HeroSection() {
                   <img
                     src={portraitSrc}
                     alt={profile.avatarAlt || profile.fullName}
+                    fetchPriority="high"
+                    decoding="async"
                     onError={() => setImageFailed(true)}
                     className="h-full w-full object-cover object-top"
                   />

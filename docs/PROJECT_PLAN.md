@@ -207,18 +207,32 @@ These assets can be added later without modifying the project page architecture.
 - Final configuration and browser validation pending.
 - Additional dependencies: None.
 
-### Phase 08: Visual Refinement & Content Polish (Planned)
-- Review visual consistency across all sections and routes.
-- Add available project images and supporting visual assets.
-- Refine spacing, typography, responsive layouts, and subtle animations.
-- Review professional wording and content accuracy.
+### Phase 08 — Visual Refinement & Content Enhancement (Completed)
+- Implemented build-time public image availability detection via `virtual:public-images` in `vite.config.js` and `isPublicImageAvailable()` in `src/utils/assetPath.js`.
+- Created accessible `src/components/common/ImageViewer.jsx` modal (keyboard focus management, Escape support, scroll lock, aspect-ratio preservation, reduced-motion support, and Light/Dark theme compatibility) integrated across project galleries, architecture diagrams, research publication visuals, and volunteering photographs.
+- Enhanced `src/data/education.js` and `src/sections/EducationSection.jsx` with Dharmapala Vidyalaya (2008–2022, G.C.E. A/L and O/L results) in reverse chronological order alongside SLIIT, plus optional institution logo paths.
+- Enhanced `src/data/volunteering.js` and `src/sections/VolunteeringSection.jsx` with the dedicated Global Village — International Cultural Exchange subsection and separate configurable Classroom and Global Village photo galleries.
+- Configured optional `architectureImagePath` across all 11 projects, `screenshots` for the 3 visual projects, `images/research/ichora-2026.webp`, and institution/certification logo paths (reusing `images/education/sliit.webp` for SLIIT credentials).
+- Created `docs/ASSET_GUIDE.md` and updated `docs/MAINTENANCE.md` and `docs/PROJECT_PLAN.md`.
 
-### Phase 09: Testing, Accessibility & SEO (Planned)
-- Perform comprehensive browser and responsive testing.
-- Review keyboard navigation, accessibility, and reduced-motion behavior.
-- Configure metadata, favicon, and social sharing information.
-- Review production bundle size and asset optimization.
-- Validate internal navigation and external resources.
+### Phase 08.10 — Modern Technology Medium Light Theme (Completed)
+- Implemented the neutral Modern Technology Medium Light theme (`#D5D5D9` main bg, `#DEDEE2` alternate section bg & footer, `#E5E5E8` navbar, `#E9E9EC` card & portrait surface, `#B9BBC2` border, `#242630` primary text, `#454752` secondary text, `#DAD7ED` accent surface, `#047857` success).
+- Separated alternating section backgrounds (`bg-section-alt`) from elevated card surfaces (`bg-surface` + `shadow-card` / `hover:shadow-card-hover`), eliminating card-to-section blending and large pure-white surfaces.
+- Preserved the Midnight Navy & Champagne dark theme identically.
+
+### Phase 09 — Performance, Accessibility, SEO & Production Readiness (Completed)
+- Implemented route-based `React.lazy` + `Suspense` code splitting in `src/App.jsx` (`ProjectsPage`, `ProjectDetailPage`, `NotFoundPage`) and vendor chunking (`react-vendor`, `motion-vendor`) in `vite.config.js`, reducing the entry JS chunk from `527.90 kB` to `142.37 kB` (`35.74 kB` gzip) with zero chunk warnings.
+- Prioritized above-the-fold hero portrait (`fetchPriority="high"`, `decoding="async"`) and verified `virtual:public-images` add/remove behavior.
+- Configured homepage SEO, Open Graph, Twitter/X Card, JSON-LD structured data (`WebSite`, `ProfilePage`, `Person`), dynamic route document titles (`useDocumentMetadata`), and original `AK` SVG favicon (`public/favicon.svg`).
+- Added `ariaExpanded` / `ariaControls` disclosure attributes to `CertificationsSection` via `ButtonLink` and enforced `rel="noopener noreferrer"` on `target="_blank"` links.
+- Validated `npm audit` (`0` vulnerabilities), `npm run lint`, `npm run build`, and `git diff --check`; created `docs/PRODUCTION_READINESS_REPORT.md`.
+
+### Phase 09.16 & 09.17 — Final CLS Optimization, SEO Correction & Validation (Completed)
+- Diagnosed and resolved excessive Cumulative Layout Shift (`0.550` on Projects Mobile, `0.552` on Case Study Mobile) caused by the `min-h-48` `RouteFallback` in `src/App.jsx` pushing the `Footer` down when lazy routes mounted.
+- Replaced `RouteFallback` with a `min-h-screen` layout-stable skeleton preserving `Container` widths, `role="status"` / `aria-live="polite"` accessibility, and both Light/Dark themes.
+- Added `aspect-video` to `DetailCover` `<img>` in `src/pages/ProjectDetailPage.jsx` to reserve image dimensions before decode.
+- Verified `public/robots.txt` and `dist/robots.txt` contain valid plain-text directives (`User-agent: *`, `Allow: /`).
+- Completed manual Lighthouse validation across all six desktop and mobile audits: Performance `96`–`100` (avg `98.17`), Accessibility `95`–`96`, Best Practices `100`, SEO `100`, and Mobile CLS `0.000`. Phase 09 implementation and Lighthouse validation are complete; ready for Phase 10.
 
 ### Phase 10: GitHub Pages Deployment (Planned)
 - Configure automated GitHub Actions deployment.

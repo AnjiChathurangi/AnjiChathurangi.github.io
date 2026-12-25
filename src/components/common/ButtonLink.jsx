@@ -31,6 +31,8 @@ const SIZE_CLASSES = {
  *   target?: string,
  *   rel?: string,
  *   ariaLabel?: string,
+ *   ariaExpanded?: boolean,
+ *   ariaControls?: string,
  *   title?: string,
  *   className?: string,
  *   type?: 'button' | 'submit' | 'reset',
@@ -48,6 +50,8 @@ export function ButtonLink({
   target,
   rel,
   ariaLabel,
+  ariaExpanded,
+  ariaControls,
   title,
   className = '',
   type = 'button',
@@ -93,8 +97,9 @@ export function ButtonLink({
 
   if (href) {
     const isExternal = /^https?:\/\//i.test(href)
-    const computedRel = isExternal ? rel || 'noopener noreferrer' : rel
     const computedTarget = isExternal ? target || '_blank' : target
+    const computedRel =
+      isExternal || computedTarget === '_blank' ? rel || 'noopener noreferrer' : rel
 
     return (
       <motion.a
@@ -118,6 +123,8 @@ export function ButtonLink({
       type={type}
       onClick={onClick}
       aria-label={ariaLabel}
+      aria-expanded={ariaExpanded}
+      aria-controls={ariaControls}
       title={title}
       className={composedClasses}
       {...interactiveProps}

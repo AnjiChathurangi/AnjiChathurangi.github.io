@@ -14,7 +14,7 @@ import {
     ClipboardList,
     FolderCode,
 } from 'lucide-react'
-import { resolvePublicAsset } from '../../utils/assetPath'
+import { isPublicImageAvailable, resolvePublicAsset } from '../../utils/assetPath'
 
 const PROJECT_ICONS = {
     BrainCircuit,
@@ -40,7 +40,7 @@ export function ProjectCover({ project, className = '' }) {
     const Icon = PROJECT_ICONS[project.icon] || FolderCode
 
     const imageUrl =
-        project.imageAvailable && project.imagePath
+        isPublicImageAvailable(project.imagePath)
             ? resolvePublicAsset(project.imagePath)
             : ''
 
@@ -49,7 +49,7 @@ export function ProjectCover({ project, className = '' }) {
 
     return (
         <div
-            className={`relative aspect-video w-full overflow-hidden border-b border-border bg-accent-surface ${className}`.trim()}
+            className={`relative aspect-video w-full overflow-hidden border-b border-border bg-accent-panel ${className}`.trim()}
         >
             {showImage ? (
                 <img

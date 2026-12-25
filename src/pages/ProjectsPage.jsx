@@ -8,6 +8,7 @@ import { ProjectCard } from '../components/projects/ProjectCard'
 import { ProjectFilters } from '../components/projects/ProjectFilters'
 import { ProjectEmptyState } from '../components/projects/ProjectEmptyState'
 import { projects, projectCategories } from '../data'
+import { useDocumentMetadata } from '../hooks/useDocumentMetadata'
 
 const ALL_CATEGORIES = 'all'
 
@@ -70,6 +71,12 @@ export function ProjectsPage() {
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] =
     useState(ALL_CATEGORIES)
+
+  useDocumentMetadata({
+    title: 'Projects | Anjana Kuruppuarachchi',
+    description:
+      'Explore data science, machine learning, artificial intelligence, business intelligence and software engineering projects by Anjana Kuruppuarachchi.',
+  })
 
   // Start at the top when navigating from the homepage
   // or an individual project detail page.

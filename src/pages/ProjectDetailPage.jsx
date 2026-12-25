@@ -23,7 +23,8 @@ import { ProjectResources } from '../components/projects/ProjectResources'
 import { ProjectGallery } from '../components/projects/ProjectGallery'
 
 import { projects } from '../data'
-import { resolvePublicAsset } from '../utils/assetPath'
+import { useDocumentMetadata } from '../hooks/useDocumentMetadata'
+import { isPublicImageAvailable, resolvePublicAsset } from '../utils/assetPath'
 
 /**
  * Select related projects based on shared categories
@@ -75,19 +76,19 @@ function DetailCover({ project }) {
   const [failed, setFailed] = useState(false)
 
   const hasImage =
-    project.imageAvailable === true &&
-    Boolean(project.imagePath) &&
+    isPublicImageAvailable(project.imagePath) &&
     !failed
 
   return (
-    <div className="relative overflow-hidden rounded-xl border border-border bg-accent-surface">
+    <div className="relative overflow-hidden rounded-xl border border-border bg-accent-panel">
       {hasImage ? (
         <img
           src={resolvePublicAsset(project.imagePath)}
           alt={project.imageAlt || project.title}
+          fetchPriority="high"
           decoding="async"
           onError={() => setFailed(true)}
-          className="max-h-[480px] w-full bg-surface object-contain"
+          className="aspect-video max-h-[480px] w-full bg-surface object-contain"
         />
       ) : (
         <div className="relative flex min-h-64 flex-col items-center justify-center overflow-hidden px-6 py-12 text-center sm:min-h-80">
@@ -312,6 +313,13 @@ export function ProjectDetailPage() {
   const project = projects.find(
     (item) => item.slug === slug,
   )
+
+  useDocumentMetadata({
+    title: project
+      ? `${project.title} | Anjana Kuruppuarachchi`
+      : 'Project Not Found | Anjana Kuruppuarachchi',
+    description: project?.summary || undefined,
+  })
 
   useEffect(() => {
     window.scrollTo({

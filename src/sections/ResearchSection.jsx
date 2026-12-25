@@ -8,6 +8,7 @@ import {
     ExternalLink,
     GraduationCap,
     Users,
+    ZoomIn,
 } from 'lucide-react'
 import { motion } from 'motion/react'
 
@@ -15,43 +16,64 @@ import { Badge } from '../components/common/Badge'
 import { ButtonLink } from '../components/common/ButtonLink'
 import { Card } from '../components/common/Card'
 import { Container } from '../components/common/Container'
+import { ImageViewer } from '../components/common/ImageViewer'
 import { SectionHeading } from '../components/common/SectionHeading'
 
 import { publications } from '../data'
-import { resolvePublicAsset } from '../utils/assetPath'
+import { isPublicImageAvailable, resolvePublicAsset } from '../utils/assetPath'
 
-function PublicationImage({ publication }) {
+function PublicationImage({ publication, onEnlarge }) {
     const [failed, setFailed] = useState(false)
 
     if (
-        !publication.imageAvailable ||
-        !publication.imagePath ||
+        !isPublicImageAvailable(publication.imagePath) ||
         failed
     ) {
         return null
     }
 
+    const imageUrl = resolvePublicAsset(publication.imagePath)
+    const imageAlt = publication.imageAlt || publication.title
+
     return (
         <figure className="overflow-hidden rounded-lg border border-border bg-bg">
-            <img
-                src={resolvePublicAsset(publication.imagePath)}
-                alt={publication.imageAlt || publication.title}
-                loading="lazy"
-                decoding="async"
-                onError={() => setFailed(true)}
-                className="max-h-96 w-full object-contain"
-            />
+            <button
+                type="button"
+                onClick={() =>
+                    onEnlarge({
+                        src: imageUrl,
+                        alt: imageAlt,
+                        title: publication.venue || publication.title,
+                        caption: publication.title,
+                    })
+                }
+                aria-label={`Enlarge research image: ${imageAlt}`}
+                className="group relative block w-full cursor-zoom-in text-left"
+            >
+                <img
+                    src={imageUrl}
+                    alt={imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                    onError={() => setFailed(true)}
+                    className="max-h-96 w-full object-contain transition-opacity group-hover:opacity-95"
+                />
+                <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-md border border-border bg-surface/90 px-2.5 py-1 font-mono text-xs text-text-primary shadow-xs">
+                    <ZoomIn size={13} aria-hidden="true" />
+                    <span>Enlarge</span>
+                </span>
+            </button>
         </figure>
     )
 }
 
-function PublicationCard({ publication }) {
+function PublicationCard({ publication, onEnlarge }) {
     return (
         <Card as="article" className="overflow-hidden">
             <div className="grid lg:grid-cols-[240px_minmax(0,1fr)]">
 
                 {/* Publication identity */}
-                <div className="flex flex-col justify-between gap-8 border-b border-border bg-accent-surface p-6 sm:p-8 lg:border-r lg:border-b-0">
+                <div className="flex flex-col justify-between gap-8 border-b border-border bg-accent-panel p-6 sm:p-8 lg:border-r lg:border-b-0">
 
                     <div>
                         <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl border border-accent/25 bg-surface text-accent">
@@ -106,11 +128,12 @@ function PublicationCard({ publication }) {
                     <PublicationImage
                         key={publication.id}
                         publication={publication}
+                        onEnlarge={onEnlarge}
                     />
 
                     {/* Individual contribution */}
                     {publication.contribution && (
-                        <div className="rounded-lg border border-border bg-bg p-5 sm:p-6">
+                        <div className="rounded-lg border border-nested-border bg-nested-surface p-5 sm:p-6">
                             <div className="mb-3 flex items-center gap-3">
                                 <BrainCircuit
                                     size={21}
@@ -181,7 +204,7 @@ function PublicationCard({ publication }) {
 
                     {/* DOI */}
                     {publication.doi && (
-                        <div className="rounded-md border border-border bg-bg px-4 py-3">
+                        <div className="rounded-md border border-nested-border bg-nested-surface px-4 py-3">
                             <p className="font-mono text-xs text-text-secondary">
                                 DOI
                             </p>
@@ -223,6 +246,8 @@ function PublicationCard({ publication }) {
 }
 
 export function ResearchSection() {
+    const [activeImage, setActiveImage] = useState(null)
+
     if (!publications.length) {
         return null
     }
@@ -250,11 +275,23 @@ export function ResearchSection() {
                             viewport={{ once: true, amount: 0.1 }}
                             transition={{ duration: 0.4 }}
                         >
-                            <PublicationCard publication={publication} />
+                            <PublicationCard
+                                publication={publication}
+                                onEnlarge={setActiveImage}
+                            />
                         </motion.div>
                     ))}
                 </div>
             </Container>
+
+            <ImageViewer
+                isOpen={Boolean(activeImage)}
+                src={activeImage?.src || ''}
+                alt={activeImage?.alt || ''}
+                title={activeImage?.title}
+                caption={activeImage?.caption}
+                onClose={() => setActiveImage(null)}
+            />
         </section>
     )
 }

@@ -78,7 +78,7 @@ function AchievementCard({ achievement }) {
 
                 {achievement.evidence && (
                     <div className="mt-auto pt-3">
-                        <p className="rounded-md border border-border bg-bg px-3 py-2 text-xs leading-relaxed text-text-secondary">
+                        <p className="rounded-md border border-nested-border bg-nested-surface px-3 py-2 text-xs leading-relaxed text-text-secondary">
                             {achievement.evidence}
                         </p>
                     </div>
@@ -148,7 +148,7 @@ export function AchievementsSection() {
         <section
             id="achievements"
             aria-labelledby="achievements-heading"
-            className="scroll-mt-20 border-y border-border bg-surface py-section lg:py-section-lg"
+            className="scroll-mt-20 border-y border-border bg-section-alt py-section lg:py-section-lg"
         >
             <Container>
                 <SectionHeading

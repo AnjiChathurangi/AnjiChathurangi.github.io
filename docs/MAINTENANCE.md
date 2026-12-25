@@ -8,10 +8,10 @@ This document describes the centralized content architecture, design system, the
 
 Design tokens are defined in `src/index.css` using CSS custom properties on `:root` (Light theme default) and `.dark` (Dark theme), mapped into Tailwind CSS v4 utilities via `@theme inline`:
 
-- **Surfaces & Borders:** `--bg` (`bg-bg`), `--surface` (`bg-surface`), `--border` (`border-border`), `--accent-surface` (`bg-accent-surface`), `--portrait-surface` (`bg-portrait-surface`)
-- **Typography:** `--text-primary` (`text-text-primary`), `--text-secondary` (`text-text-secondary`), `--font-heading` (`Space Grotesk` + system fallback), `--font-sans` (`Inter` + system fallback), `--font-mono` (system monospace)
-- **Accents & Contrast:** `--accent` (`#4F46E5` light / `#D4B982` dark champagne gold), `--accent-hover` (`#4338CA` light / `#E5CCA0` dark), `--accent-secondary` / `--accent-cool` (`#4F46E5` light / `#A8C5E5` dark muted blue for technical labels & headlines), `--accent-foreground` (`#FFFFFF` light / `#171C24` dark to preserve CTA button contrast), `--success` (`#059669` light / `#6EE7B7` dark)
-- **Elevation, Spacing & Interaction:** `--shadow-xs`, `--shadow-sm`, `--shadow-md`, `--content-max-width`, `--focus-ring`, `--duration-fast/normal/slow`, `--z-sticky/drawer/skip`
+- **Surfaces & Borders:** `--bg` (`#D5D5D9` light / `#111827` dark), `--section-alt` (`#DEDEE2` light / `#202B38` dark), `--surface` (`#E9E9EC` light / `#202B38` dark), `--navbar-bg` (`#E5E5E8` light / `#202B38` dark), `--footer-bg` (`#DEDEE2` light / `#202B38` dark), `--border` (`#B9BBC2` light / `#49515C` dark), `--accent-surface` (`#DAD7ED` light / `#303039` dark), `--portrait-surface` (`#E9E9EC` light / `#2A292E` dark)
+- **Typography:** `--text-primary` (`#242630` light / `#F5F2EB` dark), `--text-secondary` (`#454752` light / `#C4CBD4` dark), `--font-heading` (`Space Grotesk` + system fallback), `--font-sans` (`Inter` + system fallback), `--font-mono` (system monospace)
+- **Accents & Contrast:** `--accent` (`#4F46E5` light / `#D4B982` dark champagne gold), `--accent-hover` (`#4338CA` light / `#E5CCA0` dark), `--accent-secondary` (`#7C3AED` light / `#A8C5E5` dark), `--accent-cool` (`#4F46E5` light / `#A8C5E5` dark muted blue), `--accent-foreground` (`#FFFFFF` light / `#171C24` dark), `--success` (`#047857` light / `#6EE7B7` dark)
+- **Elevation, Spacing & Interaction:** `--shadow-xs`, `--shadow-sm`, `--shadow-md`, `--shadow-card` (`0 4px 12px rgba(36, 38, 48, 0.08)` light), `--shadow-card-hover` (`0 8px 20px rgba(36, 38, 48, 0.12)` light), `--content-max-width`, `--focus-ring`, `--duration-fast/normal/slow`, `--z-sticky/drawer/skip`
 
 No external font CDN requests are made at runtime; commented `@font-face` blocks in `src/index.css` show where optional self-hosted `.woff2` files can be added later.
 
@@ -753,4 +753,33 @@ Dean's List recognition is supported by the official academic transcript, which 
 
 Phase 07 - Contact, Professional Photograph & Downloadable CV.
 
+---
 
+## 19. Phase 08 Updates — Visual Assets, Viewer & Enhanced Content
+
+- **Automatic Image Detection:** `vite.config.js` exposes `virtual:public-images`, consumed by `isPublicImageAvailable()` in `src/utils/assetPath.js`. Any image placed under `public/images/` is detected automatically on dev refresh/restart and production rebuild without updating manual flags. See [ASSET_GUIDE.md](./ASSET_GUIDE.md) for every exact path.
+- **Accessible Image Viewer:** `src/components/common/ImageViewer.jsx` provides click/keyboard enlargement, Escape close, focus restoration, background scroll lock, and caption display for `ProjectGallery`, `ProjectArchitecture`, `ResearchSection`, and `VolunteeringSection`.
+- **Education (`src/data/education.js`):** Supports `examinations` arrays (used for Dharmapala Vidyalaya G.C.E. A/L and O/L results) and optional `logoPath` (`object-contain` on `bg-white`).
+- **Volunteering (`src/data/volunteering.js`):** Supports separate `photos` (Global Classroom) and `globalVillage` (`GlobalVillageSection` with its own `photos` gallery); unavailable photos are hidden automatically.
+- **Adding Future Projects (e.g. Enterprise Supply Chain Intelligence):** Append a new `ProjectItem` object to `projects` in `src/data/projects.js` with a unique `slug` and `displayOrder`—`ProjectsPage`, `ProjectDetailPage`, `FeaturedProjectsSection`, and `ProjectArchitecture` / `ProjectGallery` render it automatically without component edits.
+
+---
+
+## 20. Phase 09 Updates — Performance, SEO & Production Readiness
+
+- **Route Splitting & Vendor Chunks:** `src/App.jsx` eagerly loads `HomePage` and lazy-loads `ProjectsPage`, `ProjectDetailPage`, and `NotFoundPage` via `React.lazy` + `Suspense`. `vite.config.js` separates `react-vendor` and `motion-vendor` chunks for long-term caching.
+- **SEO & Social Metadata:** Root metadata, Open Graph tags, Twitter/X Card tags, and Schema.org JSON-LD (`WebSite`, `ProfilePage`, `Person`) live in `index.html`. Client-side route titles/descriptions are managed by `src/hooks/useDocumentMetadata.js`.
+- **Social Share Image (`public/images/social/og-cover.webp`):** Optional `1200 × 630 px` cover image slot documented in [ASSET_GUIDE.md](./ASSET_GUIDE.md); `og:image` is intentionally omitted until the file is supplied.
+- **Production Readiness:** See [PRODUCTION_READINESS_REPORT.md](./PRODUCTION_READINESS_REPORT.md) for bundle metrics, link/asset validation, security audit, and manual browser/Lighthouse verification steps.
+
+
+
+
+---
+
+## 16. Phase 09.16 & 09.17 — Performance (CLS) & SEO Maintenance
+
+- **Lazy Route Fallback:** `RouteFallback` in `src/App.jsx` reserves `min-h-screen` with `aria-hidden="true"` skeleton blocks and `.sr-only` status text so the `Footer` does not shift during chunk loading. Keep `min-h-screen` on any future route fallbacks to preserve `0.000` CLS.
+- **Cover Image Dimensions:** `DetailCover` in `src/pages/ProjectDetailPage.jsx` uses `aspect-video max-h-[480px] w-full` to prevent layout shift before image decode. Reserve explicit aspect ratios on any new above-the-fold images.
+- **`robots.txt`:** `public/robots.txt` (`User-agent: *`, `Allow: /`) is copied to `dist/robots.txt` by Vite. If a static host or preview server falls back to `index.html` for `/robots.txt`, ensure the server serves static files from `dist/` before SPA fallback rules.
+- **Metadata & Structured Data:** Preserve `index.html` canonical, Open Graph, Twitter/X Card, and JSON-LD metadata, as well as `useDocumentMetadata` route titles. Do not add hash-based URLs to a sitemap.

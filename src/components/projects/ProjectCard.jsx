@@ -35,7 +35,7 @@ export function ProjectCard({ project }) {
     return (
         <Card
             as="article"
-            className="group flex h-full min-w-0 flex-col overflow-hidden transition-all duration-300 hover:border-accent/40 hover:shadow-md motion-safe:hover:-translate-y-1"
+            className="group flex h-full min-w-0 flex-col overflow-hidden transition-all duration-300 hover:border-accent/40 hover:shadow-card-hover motion-safe:hover:-translate-y-1"
         >
             <ProjectCover project={project} />
 

@@ -174,8 +174,8 @@ export function Navbar() {
   return (
     <header
       className={`sticky top-0 z-40 border-b border-border transition-all duration-200 ${isScrolled
-        ? 'bg-surface/95 shadow-sm backdrop-blur-sm'
-        : 'bg-bg/95 backdrop-blur-sm'
+        ? 'bg-navbar/95 shadow-sm backdrop-blur-sm dark:bg-surface/95'
+        : 'bg-navbar/95 backdrop-blur-sm dark:bg-bg/95'
         }`}
     >
       <Container className="flex h-16 items-center justify-between gap-4">

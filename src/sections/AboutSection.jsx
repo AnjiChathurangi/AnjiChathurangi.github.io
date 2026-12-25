@@ -26,7 +26,7 @@ export function AboutSection() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="scroll-mt-20 border-b border-border bg-surface py-14 sm:py-20"
+      className="scroll-mt-20 border-b border-border bg-section-alt py-14 sm:py-20"
     >
       <Container>
         <motion.div
@@ -55,7 +55,7 @@ export function AboutSection() {
           {(highlights.length > 0 || targetRoles.length > 0) ? (
             <aside
               aria-label="Profile overview"
-              className="rounded-lg border border-border bg-bg p-6 lg:col-span-5"
+              className="rounded-lg border border-border bg-surface p-6 shadow-card lg:col-span-5 dark:bg-bg"
             >
               {highlights.length > 0 ? (
                 <dl className="divide-y divide-border">

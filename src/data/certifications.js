@@ -32,7 +32,7 @@ export const certifications = [
         displayOrder: 1,
         credentialId: 'sqzt3ok0ft',
         certificatePath: 'certificates/ai-ml-engineer-stage-1.pdf',
-        logoPath: 'images/certificates/logos/sliit.webp',
+        logoPath: 'images/education/sliit.webp',
         logoAvailable: false,
         skills: [
             'Artificial Intelligence',
@@ -128,7 +128,7 @@ export const certifications = [
         displayOrder: 6,
         credentialId: 'mphcwfqivi',
         certificatePath: 'certificates/research-methodology.pdf',
-        logoPath: 'images/certificates/logos/sliit.webp',
+        logoPath: 'images/education/sliit.webp',
         logoAvailable: false,
         skills: [
             'Research Methodology',

@@ -1,4 +1,3 @@
-
 import { useState } from 'react'
 import {
     CalendarDays,
@@ -10,16 +9,18 @@ import {
     MapPin,
     Monitor,
     Users,
+    ZoomIn,
 } from 'lucide-react'
 import { motion } from 'motion/react'
 
 import { Badge } from '../components/common/Badge'
 import { Card } from '../components/common/Card'
 import { Container } from '../components/common/Container'
+import { ImageViewer } from '../components/common/ImageViewer'
 import { SectionHeading } from '../components/common/SectionHeading'
 
 import { volunteering } from '../data'
-import { resolvePublicAsset } from '../utils/assetPath'
+import { isPublicImageAvailable, resolvePublicAsset } from '../utils/assetPath'
 
 const ACTIVITY_ICONS = {
     monitor: Monitor,
@@ -28,10 +29,10 @@ const ACTIVITY_ICONS = {
     users: Users,
 }
 
-function VolunteerImage({ imagePath, alt, caption }) {
+function VolunteerImage({ imagePath, alt, caption, title, onEnlarge }) {
     const [failed, setFailed] = useState(false)
 
-    if (!imagePath || failed) {
+    if (!isPublicImageAvailable(imagePath) || failed) {
         return null
     }
 
@@ -39,12 +40,18 @@ function VolunteerImage({ imagePath, alt, caption }) {
 
     return (
         <figure className="overflow-hidden rounded-lg border border-border bg-bg">
-            <a
-                href={imageUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`View full-size photograph: ${alt}`}
-                className="block"
+            <button
+                type="button"
+                onClick={() =>
+                    onEnlarge({
+                        src: imageUrl,
+                        alt,
+                        title,
+                        caption,
+                    })
+                }
+                aria-label={`Enlarge photograph: ${alt}`}
+                className="group relative block w-full cursor-zoom-in text-left"
             >
                 <img
                     src={imageUrl}
@@ -52,9 +59,13 @@ function VolunteerImage({ imagePath, alt, caption }) {
                     loading="lazy"
                     decoding="async"
                     onError={() => setFailed(true)}
-                    className="aspect-video w-full object-cover transition-opacity hover:opacity-90"
+                    className="aspect-video w-full object-cover transition-opacity group-hover:opacity-90"
                 />
-            </a>
+                <span className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-md border border-border bg-surface/90 px-2 py-1 font-mono text-[11px] text-text-primary shadow-xs">
+                    <ZoomIn size={12} aria-hidden="true" />
+                    <span>View</span>
+                </span>
+            </button>
 
             {caption && (
                 <figcaption className="px-4 py-3 text-xs leading-relaxed text-text-secondary">
@@ -69,7 +80,7 @@ function ActivityCard({ activity }) {
     const Icon = ACTIVITY_ICONS[activity.icon] || HeartHandshake
 
     return (
-        <div className="flex items-start gap-4 rounded-lg border border-border bg-bg p-5">
+        <div className="flex items-start gap-4 rounded-lg border border-nested-border bg-nested-surface p-5">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-accent/20 bg-accent-surface text-accent">
                 <Icon size={20} aria-hidden="true" />
             </div>
@@ -87,16 +98,129 @@ function ActivityCard({ activity }) {
     )
 }
 
-function VolunteeringCard({ item }) {
-    const photos = (item.photos || []).filter(
-        (photo) => photo.imagePath && photo.alt,
+function GlobalVillageSubsection({ section, onEnlarge }) {
+    if (!section) {
+        return null
+    }
+
+    const paragraphs = Array.isArray(section.description)
+        ? section.description
+        : section.description
+            ? [section.description]
+            : []
+
+    const availablePhotos = (section.photos || []).filter(
+        (photo) => photo?.imagePath && photo?.alt && isPublicImageAvailable(photo.imagePath),
     )
+
+    return (
+        <div className="space-y-6 border-t border-border pt-8">
+            <div className="rounded-lg border border-nested-border bg-nested-surface p-5 sm:p-6">
+                <div className="flex flex-wrap items-center gap-2">
+                    <Badge variant="accent">Cultural Exchange</Badge>
+                    {section.organization ? (
+                        <Badge variant="cool">{section.organization}</Badge>
+                    ) : null}
+                </div>
+
+                <h4 className="mt-3 font-heading text-lg font-semibold text-text-primary sm:text-xl">
+                    {section.title}
+                </h4>
+
+                <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-xs text-text-secondary sm:text-sm">
+                    {section.date ? (
+                        <span className="inline-flex items-center gap-1.5">
+                            <CalendarDays size={15} className="text-accent-cool" aria-hidden="true" />
+                            <span>{section.date}</span>
+                        </span>
+                    ) : null}
+
+                    {section.location ? (
+                        <span className="inline-flex items-center gap-1.5">
+                            <MapPin size={15} className="text-accent-cool" aria-hidden="true" />
+                            <span>{section.location}</span>
+                        </span>
+                    ) : null}
+                </div>
+
+                {paragraphs.length > 0 ? (
+                    <div className="mt-4 space-y-3 text-sm leading-relaxed text-text-secondary sm:text-base">
+                        {paragraphs.map((text, index) => (
+                            <p key={`gv-p-${index}`}>{text}</p>
+                        ))}
+                    </div>
+                ) : null}
+
+                {section.contributions?.length > 0 ? (
+                    <div className="mt-6 border-t border-border pt-5">
+                        <h5 className="font-mono text-xs font-medium tracking-wider text-text-secondary uppercase">
+                            Key Contributions
+                        </h5>
+                        <ul className="mt-3 space-y-2 text-sm leading-relaxed text-text-secondary">
+                            {section.contributions.map((point) => (
+                                <li key={point} className="flex items-start gap-2.5">
+                                    <span
+                                        aria-hidden="true"
+                                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                                    />
+                                    <span>{point}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ) : null}
+
+                {section.skills?.length > 0 ? (
+                    <div className="mt-6 border-t border-border pt-5">
+                        <h5 className="text-sm font-semibold text-text-primary">
+                            Skills Demonstrated
+                        </h5>
+                        <div className="mt-3 flex flex-wrap gap-2">
+                            {section.skills.map((skill) => (
+                                <Badge key={skill} variant="cool">
+                                    {skill}
+                                </Badge>
+                            ))}
+                        </div>
+                    </div>
+                ) : null}
+            </div>
+
+            {availablePhotos.length > 0 ? (
+                <div className="space-y-4">
+                    <h5 className="font-heading text-base font-semibold text-text-primary">
+                        Global Village Gallery
+                    </h5>
+
+                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                        {availablePhotos.map((photo) => (
+                            <VolunteerImage
+                                key={photo.imagePath}
+                                imagePath={photo.imagePath}
+                                alt={photo.alt}
+                                caption={photo.caption}
+                                title={section.title}
+                                onEnlarge={onEnlarge}
+                            />
+                        ))}
+                    </div>
+                </div>
+            ) : null}
+        </div>
+    )
+}
+
+function VolunteeringCard({ item, onEnlarge }) {
+    const photos = (item.photos || []).filter(
+        (photo) => photo?.imagePath && photo?.alt && isPublicImageAvailable(photo.imagePath),
+    )
+    const hasCoverImage = isPublicImageAvailable(item.imagePath)
 
     return (
         <Card as="article" className="overflow-hidden">
 
             {/* Experience header */}
-            <div className="border-b border-border bg-accent-surface p-6 sm:p-8 lg:p-10">
+            <div className="border-b border-border bg-accent-panel p-6 sm:p-8 lg:p-10">
                 <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
 
                     <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-accent/25 bg-surface text-accent">
@@ -163,17 +287,19 @@ function VolunteeringCard({ item }) {
                             {item.description}
                         </p>
 
-                        {item.imageAvailable && item.imagePath && (
+                        {hasCoverImage && (
                             <VolunteerImage
                                 key={item.imagePath}
                                 imagePath={item.imagePath}
                                 alt={item.imageAlt || item.program || item.role}
+                                title={item.program || item.role}
+                                onEnlarge={onEnlarge}
                             />
                         )}
                     </div>
 
                     {/* Placement details */}
-                    <div className="space-y-5 rounded-lg border border-border bg-bg p-5">
+                    <div className="space-y-5 rounded-lg border border-nested-border bg-nested-surface p-5">
                         {item.hostOrganization && (
                             <div>
                                 <p className="font-mono text-xs tracking-wide text-text-secondary uppercase">
@@ -266,7 +392,7 @@ function VolunteeringCard({ item }) {
 
                 {/* Professional development */}
                 {item.reflection && (
-                    <div className="rounded-lg border border-border bg-bg p-5 sm:p-6">
+                    <div className="rounded-lg border border-nested-border bg-nested-surface p-5 sm:p-6">
                         <div className="mb-3 flex items-center gap-3">
                             <HeartHandshake
                                 size={22}
@@ -275,7 +401,7 @@ function VolunteeringCard({ item }) {
                             />
 
                             <h4 className="font-heading font-semibold text-text-primary">
-                                Professional & Personal Development
+                                Professional &amp; Personal Development
                             </h4>
                         </div>
 
@@ -285,25 +411,35 @@ function VolunteeringCard({ item }) {
                     </div>
                 )}
 
-                {/* Optional photograph gallery */}
+                {/* Optional Global Classroom photograph gallery */}
                 {photos.length > 0 && (
                     <div className="space-y-4 border-t border-border pt-8">
                         <h4 className="font-heading text-lg font-semibold text-text-primary">
-                            Experience Gallery
+                            Global Classroom Gallery
                         </h4>
 
-                        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                             {photos.map((photo) => (
                                 <VolunteerImage
                                     key={photo.imagePath}
                                     imagePath={photo.imagePath}
                                     alt={photo.alt}
                                     caption={photo.caption}
+                                    title={item.program || item.role}
+                                    onEnlarge={onEnlarge}
                                 />
                             ))}
                         </div>
                     </div>
                 )}
+
+                {/* Dedicated Global Village subsection */}
+                {item.globalVillage ? (
+                    <GlobalVillageSubsection
+                        section={item.globalVillage}
+                        onEnlarge={onEnlarge}
+                    />
+                ) : null}
 
             </div>
         </Card>
@@ -311,6 +447,8 @@ function VolunteeringCard({ item }) {
 }
 
 export function VolunteeringSection() {
+    const [activePhoto, setActivePhoto] = useState(null)
+
     if (!volunteering.length) {
         return null
     }
@@ -319,7 +457,7 @@ export function VolunteeringSection() {
         <section
             id="volunteering"
             aria-labelledby="volunteering-heading"
-            className="scroll-mt-20 border-y border-border bg-surface py-section lg:py-section-lg"
+            className="scroll-mt-20 border-y border-border bg-section-alt py-section lg:py-section-lg"
         >
             <Container>
                 <SectionHeading
@@ -338,11 +476,23 @@ export function VolunteeringSection() {
                             viewport={{ once: true, amount: 0.1 }}
                             transition={{ duration: 0.4 }}
                         >
-                            <VolunteeringCard item={item} />
+                            <VolunteeringCard
+                                item={item}
+                                onEnlarge={setActivePhoto}
+                            />
                         </motion.div>
                     ))}
                 </div>
             </Container>
+
+            <ImageViewer
+                isOpen={Boolean(activePhoto)}
+                src={activePhoto?.src || ''}
+                alt={activePhoto?.alt || ''}
+                title={activePhoto?.title}
+                caption={activePhoto?.caption}
+                onClose={() => setActivePhoto(null)}
+            />
         </section>
     )
 }

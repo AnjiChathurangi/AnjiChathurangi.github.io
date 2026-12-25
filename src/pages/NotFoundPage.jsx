@@ -1,10 +1,16 @@
 import { ButtonLink } from '../components/common/ButtonLink'
 import { Container } from '../components/common/Container'
+import { useDocumentMetadata } from '../hooks/useDocumentMetadata'
 
 /**
  * Fallback page for unmatched routes (`*`).
  */
 export function NotFoundPage() {
+  useDocumentMetadata({
+    title: 'Page Not Found | Anjana Kuruppuarachchi',
+    description: 'The requested page could not be found.',
+  })
+
   return (
     <Container className="py-16 sm:py-24">
       <div className="max-w-lg space-y-4">

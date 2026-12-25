@@ -6,7 +6,7 @@ import { Card } from '../components/common/Card'
 import { Container } from '../components/common/Container'
 import { SectionHeading } from '../components/common/SectionHeading'
 import { education } from '../data'
-import { resolvePublicAsset } from '../utils/assetPath'
+import { isPublicImageAvailable, resolvePublicAsset } from '../utils/assetPath'
 
 /**
  * Formats optional academic timeframe without inventing missing dates.
@@ -42,9 +42,12 @@ function isValidExternalUrl(url) {
 function EducationEntry({ item }) {
   const [logoFailed, setLogoFailed] = useState(false)
   const logoSrc =
-    item.logoPath && !logoFailed ? resolvePublicAsset(item.logoPath) : ''
+    isPublicImageAvailable(item.logoPath) && !logoFailed
+      ? resolvePublicAsset(item.logoPath)
+      : ''
   const periodLabel = formatAcademicPeriod(item)
   const hasUrl = isValidExternalUrl(item.institutionUrl)
+  const examinations = Array.isArray(item.examinations) ? item.examinations : []
   const coursework = Array.isArray(item.coursework) ? item.coursework : []
   const highlights = Array.isArray(item.highlights) ? item.highlights : []
 
@@ -60,13 +63,15 @@ function EducationEntry({ item }) {
               <img
                 src={logoSrc}
                 alt={item.logoAlt || `${item.institution} logo`}
+                loading="lazy"
+                decoding="async"
                 onError={() => setLogoFailed(true)}
-                className="h-11 w-11 shrink-0 rounded-md border border-border bg-bg object-contain p-1"
+                className="h-12 w-12 shrink-0 rounded-md border border-border bg-white object-contain p-1.5"
               />
             ) : (
               <div
                 aria-hidden="true"
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-border bg-bg text-accent"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md border border-border bg-bg text-accent"
               >
                 <GraduationCap className="h-5 w-5" />
               </div>
@@ -107,6 +112,61 @@ function EducationEntry({ item }) {
               </div>
             </div>
           </div>
+
+          {examinations.length > 0 ? (
+            <div className="space-y-4 border-t border-border pt-4">
+              <p className="font-mono text-xs font-medium tracking-wider text-text-secondary uppercase">
+                National Examinations
+              </p>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                {examinations.map((exam) => (
+                  <div
+                    key={exam.id || exam.title}
+                    className="rounded-lg border border-nested-border bg-nested-surface p-4"
+                  >
+                    <div className="space-y-1">
+                      <h4 className="font-heading text-sm font-semibold text-text-primary">
+                        {exam.title}
+                      </h4>
+                      {exam.session ? (
+                        <p className="font-mono text-xs text-text-secondary">
+                          {exam.session}
+                        </p>
+                      ) : null}
+                      {exam.stream ? (
+                        <p className="text-xs font-medium text-accent-cool">
+                          Stream: {exam.stream}
+                        </p>
+                      ) : null}
+                    </div>
+
+                    {Array.isArray(exam.subjects) && exam.subjects.length > 0 ? (
+                      <dl className="mt-3 divide-y divide-border border-t border-border pt-2">
+                        {exam.subjects.map((subject) => (
+                          <div
+                            key={subject.subject}
+                            className="flex items-center justify-between py-1.5 text-sm"
+                          >
+                            <dt className="text-text-secondary">{subject.subject}</dt>
+                            <dd className="font-mono font-semibold text-accent">
+                              {subject.grade}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                    ) : null}
+
+                    {exam.summary ? (
+                      <p className="mt-3 border-t border-border pt-2.5 text-sm font-medium text-text-primary">
+                        {exam.summary}
+                      </p>
+                    ) : null}
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : null}
 
           {item.researchProject ? (
             <div className="border-t border-border pt-4">
@@ -151,7 +211,7 @@ function EducationEntry({ item }) {
 
         {/* Right: Academic standing & metrics */}
         {hasStandingBlock ? (
-          <dl className="divide-y divide-border rounded-lg border border-border bg-bg p-4 md:col-span-4">
+          <dl className="divide-y divide-border rounded-lg border border-nested-border bg-nested-surface p-4 md:col-span-4">
             {item.grade ? (
               <div className="pb-3">
                 <dt className="font-mono text-xs tracking-wider text-text-secondary uppercase">
@@ -175,7 +235,11 @@ function EducationEntry({ item }) {
             {periodLabel ? (
               <div className={item.grade || item.wgpa ? 'pt-3' : ''}>
                 <dt className="font-mono text-xs tracking-wider text-text-secondary uppercase">
-                  {item.graduationDate || item.graduationYear ? 'Graduation' : 'Period'}
+                  {item.startYear && item.graduationYear
+                    ? 'Attendance'
+                    : item.graduationDate || item.graduationYear
+                      ? 'Graduation'
+                      : 'Period'}
                 </dt>
                 <dd className="mt-1 font-mono text-sm font-medium text-text-primary">
                   {periodLabel}

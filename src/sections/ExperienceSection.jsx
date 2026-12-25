@@ -5,7 +5,7 @@ import { Badge } from '../components/common/Badge'
 import { Container } from '../components/common/Container'
 import { SectionHeading } from '../components/common/SectionHeading'
 import { experience } from '../data'
-import { resolvePublicAsset } from '../utils/assetPath'
+import { isPublicImageAvailable, resolvePublicAsset } from '../utils/assetPath'
 
 /**
  * Formats an optional start and end date range without inventing missing dates.
@@ -42,7 +42,9 @@ function isValidExternalUrl(url) {
 function ExperienceEntry({ item }) {
   const [logoFailed, setLogoFailed] = useState(false)
   const logoSrc =
-    item.logoPath && !logoFailed ? resolvePublicAsset(item.logoPath) : ''
+    isPublicImageAvailable(item.logoPath) && !logoFailed
+      ? resolvePublicAsset(item.logoPath)
+      : ''
   const dateLabel = formatDateRange(item.startDate, item.endDate)
   const hasUrl = isValidExternalUrl(item.url)
   const responsibilities = Array.isArray(item.responsibilities) ? item.responsibilities : []
@@ -54,18 +56,20 @@ function ExperienceEntry({ item }) {
       {/* Timeline marker */}
       <span
         aria-hidden="true"
-        className="absolute top-2 -left-[5px] h-2.5 w-2.5 rounded-full border-2 border-surface bg-accent ring-4 ring-surface"
+        className="absolute top-2 -left-[5px] h-2.5 w-2.5 rounded-full border-2 border-surface bg-accent ring-4 ring-section-alt"
       />
 
-      <article className="rounded-lg border border-border bg-bg p-6 shadow-xs">
+      <article className="rounded-lg border border-border bg-surface p-6 shadow-card dark:bg-bg">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-start gap-3.5">
             {logoSrc ? (
               <img
                 src={logoSrc}
                 alt={item.logoAlt || `${item.organization} logo`}
+                loading="lazy"
+                decoding="async"
                 onError={() => setLogoFailed(true)}
-                className="h-11 w-11 shrink-0 rounded-md border border-border bg-surface object-contain p-1"
+                className="h-11 w-11 shrink-0 rounded-md border border-border bg-white object-contain p-1"
               />
             ) : (
               <div
@@ -186,7 +190,7 @@ export function ExperienceSection() {
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="scroll-mt-20 border-b border-border bg-surface py-14 sm:py-20"
+      className="scroll-mt-20 border-b border-border bg-section-alt py-14 sm:py-20"
     >
       <Container>
         <motion.div

@@ -16,7 +16,7 @@ export function ProjectFilters({
         searchQuery.length > 0 || selectedCategory !== 'all'
 
     return (
-        <div className="space-y-5 rounded-xl border border-border bg-surface p-4 sm:p-6">
+        <div className="space-y-5 rounded-xl border border-border bg-section-alt p-4 shadow-card sm:p-6 dark:bg-surface">
             {/* Search input */}
             <div>
                 <label
@@ -42,7 +42,7 @@ export function ProjectFilters({
                         }
                         placeholder="Search by project name, technology or keyword..."
                         autoComplete="off"
-                        className="min-h-12 w-full rounded-lg border border-border bg-bg py-3 pl-12 pr-12 text-sm text-text-primary transition-colors placeholder:text-text-secondary/75 hover:border-accent/50 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 [&::-webkit-search-cancel-button]:hidden"
+                        className="min-h-12 w-full rounded-lg border border-border bg-surface py-3 pl-12 pr-12 text-sm text-text-primary transition-colors placeholder:text-text-secondary/75 hover:border-accent/50 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 dark:bg-bg [&::-webkit-search-cancel-button]:hidden"
                     />
 
                     {searchQuery ? (
@@ -70,8 +70,8 @@ export function ProjectFilters({
                         aria-pressed={selectedCategory === 'all'}
                         onClick={() => onCategoryChange('all')}
                         className={`min-h-10 cursor-pointer rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors sm:text-sm ${selectedCategory === 'all'
-                                ? 'border-accent bg-accent text-accent-fg'
-                                : 'border-border bg-bg text-text-secondary hover:border-accent/50 hover:text-text-primary'
+                            ? 'border-accent bg-accent text-accent-fg'
+                            : 'border-border bg-bg text-text-secondary hover:border-accent/50 hover:text-text-primary'
                             }`}
                     >
                         All Projects
@@ -88,8 +88,8 @@ export function ProjectFilters({
                                 aria-pressed={isSelected}
                                 onClick={() => onCategoryChange(category)}
                                 className={`min-h-10 cursor-pointer rounded-lg border px-3.5 py-2 text-left text-xs font-medium transition-colors sm:text-sm ${isSelected
-                                        ? 'border-accent bg-accent text-accent-fg'
-                                        : 'border-border bg-bg text-text-secondary hover:border-accent/50 hover:text-text-primary'
+                                    ? 'border-accent bg-accent text-accent-fg'
+                                    : 'border-border bg-surface text-text-secondary hover:border-accent/50 hover:text-text-primary dark:bg-bg'
                                     }`}
                             >
                                 {category}

@@ -21,7 +21,7 @@ import { Container } from '../components/common/Container'
 import { SectionHeading } from '../components/common/SectionHeading'
 
 import { certifications } from '../data'
-import { resolvePublicAsset } from '../utils/assetPath'
+import { isPublicImageAvailable, resolvePublicAsset } from '../utils/assetPath'
 
 const INITIAL_VISIBLE_COUNT = 6
 
@@ -43,8 +43,7 @@ function CertificationLogo({ certification }) {
         CATEGORY_ICONS[certification.category] || Award
 
     const showLogo =
-        certification.logoAvailable &&
-        certification.logoPath &&
+        isPublicImageAvailable(certification.logoPath) &&
         !failed
 
     return (
@@ -69,8 +68,7 @@ function CertificatePreview({ certification }) {
     const [failed, setFailed] = useState(false)
 
     if (
-        !certification.imageAvailable ||
-        !certification.imagePath ||
+        !isPublicImageAvailable(certification.imagePath) ||
         failed
     ) {
         return null
@@ -313,6 +311,8 @@ export function CertificationsSection() {
                     <div className="mt-8 flex flex-col items-center gap-3">
                         <ButtonLink
                             variant="secondary"
+                            ariaExpanded={expanded}
+                            ariaControls="certifications-grid"
                             onClick={() => setExpanded((value) => !value)}
                         >
                             {expanded
