@@ -13,7 +13,7 @@
 export const skills = [
   {
     id: 'programming-languages',
-    category: 'Programming & Query Languages',
+    category: 'Programming & Application Development',
     icon: 'code',
     items: [
       'Python',
@@ -21,6 +21,14 @@ export const skills = [
       'T-SQL',
       'Java',
       'JavaScript',
+      'FastAPI',
+      'Flask',
+      'Streamlit',
+      'React',
+      'HTML',
+      'CSS',
+      'REST APIs',
+      'Power Apps',
     ],
   },
   {
@@ -165,21 +173,6 @@ export const skills = [
       'OTIF Analysis',
       'Product Costing',
       'Demand & Inventory Planning',
-    ],
-  },
-  {
-    id: 'application-development',
-    category: 'Application & API Development',
-    icon: 'code',
-    items: [
-      'FastAPI',
-      'Flask',
-      'Streamlit',
-      'React',
-      'HTML',
-      'CSS',
-      'REST APIs',
-      'Power Apps',
     ],
   },
   {
