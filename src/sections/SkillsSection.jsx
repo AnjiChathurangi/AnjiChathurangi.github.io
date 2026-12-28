@@ -46,9 +46,9 @@ export function SkillsSection() {
           className="space-y-10"
         >
           <SectionHeading
-            eyebrow="Capabilities"
+            eyebrow="Skills & Competencies"
             title="Technical Skills"
-            description="Core languages, analytical frameworks, machine learning libraries, and engineering tools."
+            description="Technologies, analytical methods and development tools applied across industry experience, academic research and independent projects."
             headingId="skills-heading"
           />
 
@@ -61,7 +61,7 @@ export function SkillsSection() {
               .
             </p>
           ) : (
-            <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {validCategories.map((group) => {
                 const Icon = CATEGORY_ICONS[group.icon] || Layers
 

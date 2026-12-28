@@ -34,7 +34,7 @@
  * @property {AboutHighlight[]} aboutHighlights - Concise factual highlights shown alongside the About bio.
  * @property {string} email - Contact email address (empty if not yet published).
  * @property {string} avatarPath - Relative path under `public/` (resolved via `resolvePublicAsset`).
- * @property {boolean} avatarAvailable - Set to `true` once `public/images/profile/profile.webp` is added.
+ * @property {boolean} avatarAvailable - Set to `true` once `public/images/profile/profile-professional.webp` is added.
  * @property {string} avatarAlt - Accessible alt text for the profile photograph.
  * @property {string} resumePath - Relative CV path under `public/` (resolved via `resolvePublicAsset`).
  * @property {boolean} resumeAvailable - Set to `true` once `public/resume/Anjana_Kuruppuarachchi_CV.pdf` is added.
@@ -44,11 +44,13 @@
 
 /** @type {ProfileData} */
 export const profile = {
-  fullName: 'Anjana Kuruppuarachchi',
-  eyebrow: 'Data Science & AI Portfolio',
-  headline: 'Data Science & AI Professional',
+  fullName: 'Anjana Chathurangi Kuruppuarachchi',
+  eyebrow: 'Personal Portfolio',
+  headline: 'Data Science Graduate',
+
   heroIntro:
-    'Transforming complex data into meaningful insights, intelligent systems and practical business solutions.',
+    'Turning data into meaningful insights, developing intelligent solutions and supporting informed business decisions through technology.',
+
   targetRoles: [
     'Data Science',
     'Data Analytics',
@@ -56,45 +58,59 @@ export const profile = {
     'Artificial Intelligence',
     'Business Intelligence',
     'Data Engineering',
+    'Business Analytics',
   ],
+
   location: 'Sri Lanka',
+
   summary:
-    'Anjana Kuruppuarachchi is an Information Technology graduate specializing in Data Science, with experience in data analytics, business intelligence, applied machine learning and AI research.',
-  aboutEyebrow: 'Profile',
-  aboutTitle: 'About Me',
+    'An Information Technology graduate specializing in Data Science, with practical experience in manufacturing analytics, business intelligence, applied machine learning, data engineering and AI research.',
+
+  aboutEyebrow: 'About Me',
+  aboutTitle: 'Professional Profile',
+
   aboutParagraphs: [
-    'Anjana Kuruppuarachchi is an Information Technology graduate specializing in Data Science, with experience in data analytics, business intelligence, applied machine learning and AI research.',
-    'Her background includes manufacturing analytics, dashboard development, operational data analysis and developing data-driven solutions through academic and personal projects.',
-    'Her professional interests span Data Science, Data Analytics, Machine Learning, Business Intelligence and Data Engineering—focusing on turning raw operational and research data into clear, actionable systems.',
+    'I am an Information Technology graduate specializing in Data Science from the Sri Lanka Institute of Information Technology (SLIIT), where I graduated with Second Class Honours (Upper Division).',
+
+    'My industry experience in manufacturing analytics has provided practical exposure to operational data analysis, performance monitoring, dashboard development and data-driven decision-making.',
+
+    'Through academic research and independent projects, I have developed solutions in predictive analytics, machine learning, customer retention, supply chain intelligence, marketing analytics, data engineering and business intelligence.',
+
+    'I am particularly interested in bridging the gap between technical solutions and business needs by transforming complex data into reliable insights, scalable analytical systems and practical recommendations. I am committed to continuous learning and developing solutions that address real-world challenges.',
   ],
+
   aboutHighlights: [
     {
       id: 'degree',
-      label: 'Academic Specialization',
-      value: 'BSc (Hons) IT — Data Science',
+      label: 'Academic Qualification',
+      value: 'BSc (Hons) IT - Data Science',
     },
     {
       id: 'research',
-      label: 'Research Output',
-      value: 'IEEE Research Publication',
+      label: 'Research Publication',
+      value: 'IEEE Conference Publication',
     },
     {
       id: 'focus',
-      label: 'Applied Experience',
+      label: 'Industry Experience',
       value: 'Manufacturing Analytics & BI',
     },
     {
       id: 'base',
-      label: 'Based In',
+      label: 'Location',
       value: 'Sri Lanka',
     },
   ],
+
   email: 'anjana.chathurangi1027@gmail.com',
-  avatarPath: 'images/profile/profile.webp',
+
+  avatarPath: 'images/profile/profile-professional.webp',
   avatarAvailable: true,
-  avatarAlt: 'Portrait of Anjana Kuruppuarachchi',
+  avatarAlt: 'Professional portrait of Anjana Chathurangi Kuruppuarachchi',
+
   resumePath: 'resume/Anjana_Kuruppuarachchi_CV.pdf',
   resumeAvailable: true,
+
   heroHighlights: [
     {
       id: 'degree',
@@ -108,10 +124,11 @@ export const profile = {
     },
     {
       id: 'solutions',
-      title: 'AI & ML',
-      detail: 'End-to-End Solutions',
+      title: 'Applied Analytics',
+      detail: 'Business & Technical Solutions',
     },
   ],
+
   socialLinks: [
     {
       id: 'linkedin',

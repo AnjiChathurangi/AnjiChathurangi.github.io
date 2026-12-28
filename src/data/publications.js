@@ -31,7 +31,7 @@ export const publications = [
             'This research explores an adaptive intelligent tutoring system that integrates reinforcement learning, emotion-aware computer vision, agentic AI planning, and retrieval-augmented generation to support personalized learning. The system combines learner engagement information with adaptive decision-making and contextual educational content generation.',
 
         publisher: 'IEEE',
-        venue: 'ICHORA 2026',
+        venue: '2026 8th International Congress on Human-Computer Interaction, Optimization and Robotic Applications (ICHORA 2026)',
         year: '2026',
         type: 'Conference Paper',
 

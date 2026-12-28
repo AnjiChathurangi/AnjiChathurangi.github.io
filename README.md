@@ -1,94 +1,152 @@
-# Anjana Kuruppuarachchi — Professional Portfolio
+# Anjana Chathurangi Kuruppuarachchi ? Personal Portfolio
 
-A modern, responsive personal portfolio showcasing my expertise in Data Science, Machine Learning, Artificial Intelligence, Data Analytics, Business Intelligence, Data Engineering and Software Development.
+A responsive personal portfolio showcasing my academic background, technical skills, research, professional experience and projects across Data Science, Data Analytics, Machine Learning, Artificial Intelligence, Business Intelligence and Data Engineering.
 
 ## Live Website
 
-**[Visit My Professional Portfolio](https://anjichathurangi.github.io/)**
+[Visit My Personal Portfolio](https://anjichathurangi.github.io/)
 
-![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black)
-![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
-![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?logo=github&logoColor=white)
 ![Deployment](https://github.com/AnjiChathurangi/AnjiChathurangi.github.io/actions/workflows/deploy.yml/badge.svg)
 
-## About the Project
+## About
 
-This portfolio serves as a centralized professional platform to present my academic background, technical competencies, industry experience, research publications, professional certifications and technical projects.
+I am a Data Science graduate with a BSc (Hons) in Information Technology specializing in Data Science from the Sri Lanka Institute of Information Technology (SLIIT).
 
-The application follows a modular, component-based and data-driven architecture, enabling efficient content management, scalability and long-term maintenance.
+This portfolio presents my academic and independent projects, professional experience, IEEE research publication, certifications, achievements and international volunteering experiences.
+
+## Projects
+
+The portfolio currently contains 13 technical projects.
+
+| No. | Project | Primary Domain |
+|---|---|---|
+| 01 | [Enterprise Supply Chain Intelligence & BI Platform](https://anjichathurangi.github.io/#/projects/enterprise-supply-chain-intelligence) | Data Analytics & Business Intelligence |
+| 02 | [Marketing Growth Intelligence](https://anjichathurangi.github.io/#/projects/marketing-growth-intelligence) | Data Analytics & Business Intelligence |
+| 03 | [Customer Retention Intelligence Platform](https://anjichathurangi.github.io/#/projects/customer-retention-intelligence) | Data Science & Machine Learning |
+| 04 | [Expense Intelligence System](https://anjichathurangi.github.io/#/projects/expense-intelligence) | Data Analytics & Business Intelligence |
+| 05 | [Agentic AI-Driven Adaptive Intelligent Tutoring System](https://anjichathurangi.github.io/#/projects/adaptive-intelligent-tutoring) | Artificial Intelligence & Research |
+| 06 | [Sales Data Warehouse & BI Solution](https://anjichathurangi.github.io/#/projects/sales-data-warehouse-bi) | Data Engineering |
+| 07 | [Smart Micro-Greenhouse Monitoring System](https://anjichathurangi.github.io/#/projects/smart-micro-greenhouse) | IoT & Edge AI |
+| 08 | [Visual Analytics Dashboard for Smart Greenhouse](https://anjichathurangi.github.io/#/projects/smart-greenhouse-visual-analytics) | UX & Data Visualization |
+| 09 | [Product Recommendation System](https://anjichathurangi.github.io/#/projects/product-recommendation-system) | Data Science & Machine Learning |
+| 10 | [Road Traffic Accident Severity Prediction](https://anjichathurangi.github.io/#/projects/road-traffic-accident-severity) | Data Science & Machine Learning |
+| 11 | [Web-Based Wedding Planning System](https://anjichathurangi.github.io/#/projects/wedding-planning-system) | Software & Web Development |
+| 12 | [StockFlow — Stock Management System](https://anjichathurangi.github.io/#/projects/stock-management-system) | Software & Web Development |
+| 13 | [Online Examination System for Employees](https://anjichathurangi.github.io/#/projects/online-examination-system) | Software & Web Development |
+
+Each project case study presents its objectives, implementation, technology stack, architecture, evaluation results and relevant resources where available.
 
 ## Key Features
 
-- Modern, responsive user interface.
-- Light and dark themes with persistent user preferences.
-- Professional profile and downloadable CV.
-- Categorized technical skills.
-- Industry experience and academic qualifications.
-- Searchable and filterable project catalogue.
-- Dynamic project case study pages.
-- Research publication showcase.
-- Professional certifications and academic achievements.
-- International volunteering and cultural exchange experiences.
-- Interactive image galleries and architecture diagram viewers.
-- Graceful handling of missing visual assets.
-- Accessible navigation and reduced-motion support.
-- Search engine optimization and structured metadata.
-- Automated continuous integration and deployment.
-
-## Featured Projects
-
-The portfolio currently showcases 11 technical projects across multiple domains.
-
-| No. | Project | Domain |
-|---|---|---|
-| 01 | Customer Retention Intelligence Platform | Machine Learning, MLOps, Business Analytics |
-| 02 | Expense Intelligence System | Data Science, Anomaly Detection |
-| 03 | Agentic AI-Driven Adaptive Intelligent Tutoring System | Artificial Intelligence, Reinforcement Learning, Research |
-| 04 | Smart Micro-Greenhouse Monitoring System | IoT, Edge AI, Machine Learning |
-| 05 | Visual Analytics Dashboard for Smart Greenhouse | Data Visualization, UX |
-| 06 | Sales Data Warehouse & BI Solution | Data Engineering, Business Intelligence |
-| 07 | Product Recommendation System | Machine Learning, Recommender Systems |
-| 08 | Road Traffic Accident Severity Prediction | Predictive Analytics, Machine Learning |
-| 09 | Web-Based Wedding Planning System | Full-Stack Development |
-| 10 | Stock Management System | Java, Software Development |
-| 11 | Online Examination System for Employees | Web Development, Database Management |
-
-Individual project case studies provide relevant problem statements, objectives, methodologies, technologies, architecture, evaluation results and project resources where available.
+- Responsive and accessible user interface
+- Persistent light and dark themes
+- Downloadable professional CV
+- Technical skills and experience showcase
+- Searchable and filterable project catalogue
+- Individual project case studies
+- Interactive architecture diagram viewers
+- Automatic screenshot gallery discovery
+- Graceful handling of missing optional images
+- Research publications and certifications
+- International volunteering and achievements
+- SEO metadata and structured data
+- Automated GitHub Pages deployment
 
 ## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| React | Component-based frontend development |
-| JavaScript | Application logic and dynamic functionality |
-| Vite | Development environment and production build |
-| Tailwind CSS | Responsive styling and design system |
-| Motion | Animations and interactive transitions |
+| React | Component-based frontend |
+| JavaScript | Application logic |
+| Vite | Development and production builds |
+| Tailwind CSS v4 | Responsive styling |
+| Motion | Animations and transitions |
 | Lucide React | Interface icons |
-| React Router | Client-side routing |
+| React Router | Hash-based client-side routing |
 | Oxlint | Static code analysis |
-| Node.js | JavaScript development environment |
-| npm | Dependency management |
-| Git | Version control |
-| GitHub | Source code management |
 | GitHub Actions | Continuous integration and deployment |
-| GitHub Pages | Static website hosting |
+| GitHub Pages | Static hosting |
 | Google Search Console | Search visibility monitoring |
 
 ## Application Architecture
 
-The application separates content, presentation, routing, shared utilities and deployment configuration.
+The website follows a modular, data-driven frontend architecture.
 
 ```text
-Centralized Content Data
-          |
-          v
-Reusable React Components
-          |
-          v
-Page and Section Composition
-          |
-          v
-React Router /
+src/
+??? components/
+?   ??? common/
+?   ??? layout/
+?   ??? projects/
+??? context/
+??? data/
+??? hooks/
+??? pages/
+??? sections/
+??? utils/
+
+public/
+??? certificates/
+??? images/
+??? resume/
+??? favicon.svg
+??? robots.txt
+??? sitemap.xml
+```
+
+Content is maintained through centralized JavaScript data modules. Project galleries automatically discover numbered screenshots from the public image directories.
+
+## Local Development
+
+Install dependencies:
+
+```bash
+npm ci
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Run lint checks:
+
+```bash
+npm run lint
+```
+
+Build for production:
+
+```bash
+npm run build
+```
+
+Preview the production build:
+
+```bash
+npm run preview
+```
+
+## Deployment
+
+The portfolio is hosted on GitHub Pages. GitHub Actions automatically validates and builds the application when changes are pushed to the main branch.
+
+The application uses HashRouter for compatibility with static hosting.
+
+## Documentation
+
+- [Project Plan](docs/PROJECT_PLAN.md)
+- [Maintenance Guide](docs/MAINTENANCE.md)
+- [Asset Guide](docs/ASSET_GUIDE.md)
+- [Production Readiness Report](docs/PRODUCTION_READINESS_REPORT.md)
+
+## Connect
+
+- [Portfolio](https://anjichathurangi.github.io/)
+- [LinkedIn](https://www.linkedin.com/in/anjana-kuruppuarachchi)
+- [GitHub](https://github.com/AnjiChathurangi)
+
+---
+
+Developed and maintained by Anjana Chathurangi Kuruppuarachchi.

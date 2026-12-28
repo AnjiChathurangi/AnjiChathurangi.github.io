@@ -79,9 +79,9 @@ export function FeaturedProjectsSection() {
                     }}
                 >
                     <SectionHeading
-                        eyebrow="Selected Work"
-                        title="Featured Projects"
-                        description="Explore selected projects spanning data science, machine learning, artificial intelligence, business intelligence and intelligent software systems."
+                        eyebrow="Project Portfolio"
+                        title="Selected Projects"
+                        description="A selection of academic and independent projects demonstrating practical applications of data analytics, machine learning, artificial intelligence, data engineering and business intelligence."
                         headingId="featured-projects-heading"
                     />
                 </motion.div>
@@ -124,8 +124,9 @@ export function FeaturedProjectsSection() {
                     </ButtonLink>
 
                     <p className="text-center text-xs text-text-secondary">
-                        Explore the complete collection of {projects.length}{' '}
-                        projects.
+                        Browse all {projects.length} projects, including
+                        detailed methodologies, technical implementations
+                        and project outcomes.
                     </p>
                 </div>
             </Container>

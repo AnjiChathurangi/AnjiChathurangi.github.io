@@ -95,6 +95,646 @@ export const projectCategories = [
 
 /** @type {ProjectItem[]} */
 export const projects = [
+
+    // =========================================================
+    // ENTERPRISE SUPPLY CHAIN INTELLIGENCE & BI PLATFORM
+    // =========================================================
+    {
+        slug: 'enterprise-supply-chain-intelligence',
+
+        title: 'Enterprise Supply Chain Intelligence & BI Platform',
+
+        shortTitle: 'Enterprise Supply Chain Intelligence',
+
+        summary:
+            'An enterprise-scale supply chain analytics platform integrating ERP data, SQL Server data warehousing, business intelligence, demand forecasting and inventory decision support.',
+
+        description:
+            'An end-to-end enterprise analytics solution developed for IM Apparel Manufacturing, a simulated apparel manufacturing organization. The platform integrates procurement, inventory, production, sales, logistics and financial data into a centralized analytical environment. It combines data engineering, relational database development, dimensional modeling, business intelligence, demand forecasting and replenishment analysis to support operational and strategic decision-making.',
+
+        category: 'Data Analytics & Business Intelligence',
+
+        categories: [
+            'Data Analytics & Business Intelligence',
+            'Data Engineering',
+            'Data Science & Machine Learning',
+        ],
+
+        projectType: 'Independent Personal Project',
+        date: 'December 2026',
+        featured: true,
+        displayOrder: 1,
+        icon: 'Database',
+
+        tags: [
+            'Python',
+            'Pandas',
+            'SQL Server',
+            'T-SQL',
+            'ETL',
+            'Data Warehousing',
+            'Dimensional Modeling',
+            'SSAS Tabular',
+            'Power BI',
+            'Tableau',
+            'DAX',
+            'Row-Level Security',
+            'Microsoft Excel',
+            'Demand Forecasting',
+            'Data Validation',
+            'Git',
+        ],
+
+        highlights: [
+            '618,090 synthetic ERP records',
+            '33 operational database tables',
+            '17 dimensions and 18 fact tables',
+            '117 passed data integrity checks',
+            '94% logical-read reduction',
+            '9.92% enterprise demand forecasting WAPE',
+        ],
+
+        problemStatement:
+            'Manufacturing organizations generate large volumes of operational data across procurement, inventory, production, sales and finance. Fragmented data sources and inconsistent reporting can limit visibility into operational performance, inventory requirements and supply chain risks.',
+
+        objectives: [
+            'Develop a realistic enterprise manufacturing data environment.',
+            'Implement reusable data profiling, cleaning and validation pipelines.',
+            'Develop a normalized operational SQL Server database.',
+            'Design and implement a dimensional data warehouse.',
+            'Create analytical models and business intelligence dashboards.',
+            'Evaluate supplier, inventory and manufacturing performance.',
+            'Develop demand forecasting and inventory replenishment decision support.',
+            'Implement data quality controls and reconciliation procedures.',
+            'Optimize database query performance.',
+        ],
+
+        dataset: {
+            name: 'IM Apparel Manufacturing Synthetic ERP Dataset',
+
+            description:
+                'A synthetic enterprise dataset designed to simulate interconnected business operations within an apparel manufacturing organization.',
+
+            details: [
+                '618,090 reference ERP records',
+                '33 operational tables',
+                'Simulation period: January 2023 to December 2025',
+                'Three simulated manufacturing facilities',
+                '60 finished products',
+                '80 raw materials',
+                '237 supplier-material relationships',
+                '330 bill-of-material components',
+                'Procurement, inventory, production, sales, logistics and finance data',
+            ],
+        },
+
+        methodology: [
+            'Business requirements analysis and enterprise data architecture planning.',
+            'Synthetic ERP data generation with interconnected business entities.',
+            'Data profiling and systematic identification of quality issues.',
+            'Data cleaning, duplicate removal and exception quarantine.',
+            'Primary key, foreign key and business rule validation.',
+            'Procurement, inventory and production exploratory analysis.',
+            'SQL Server operational database development.',
+            'T-SQL query development and performance optimization.',
+            'Dimensional data warehouse modeling.',
+            'ETL development and source-to-target reconciliation.',
+            'Slowly Changing Dimension Type 1 and Type 2 implementation.',
+            'SSAS Tabular semantic modeling.',
+            'DAX measures and factory-level row-level security.',
+            'Power BI and Tableau dashboard development.',
+            'Demand forecasting and model evaluation.',
+            'Inventory replenishment policy analysis.',
+            'Automated testing and final system validation.',
+        ],
+
+        architecture: [
+            'Synthetic ERP Source Systems',
+            'Data Profiling & Quality Validation',
+            'Data Cleaning & Exception Management',
+            'SQL Server Operational Database',
+            'ETL & Dimensional Data Warehouse',
+            'SSAS Tabular Semantic Model',
+            'Business Intelligence & Reporting',
+            'Demand Forecasting & Replenishment Analysis',
+        ],
+
+        keyFeatures: [
+            'Enterprise-scale synthetic ERP data environment.',
+            'Automated data profiling and quality assessment.',
+            'Data cleaning and exception quarantine workflows.',
+            'Relational integrity and business rule validation.',
+            'Normalized SQL Server operational database.',
+            'Dimensional data warehouse with 17 dimensions and 18 fact tables.',
+            'Historical dimension tracking using SCD Type 1 and Type 2.',
+            'Supplier performance analysis.',
+            'Inventory turnover and ABC classification.',
+            'Production efficiency and OEE analysis.',
+            'Manufacturing cost and operational performance analysis.',
+            'SQL query performance optimization.',
+            'SSAS Tabular analytical model.',
+            'Power BI and Tableau reporting.',
+            'Factory-level row-level security.',
+            'Demand forecasting for 60 finished products.',
+            'Inventory replenishment policy evaluation.',
+            'Automated validation and reconciliation.',
+        ],
+
+        evaluation: [
+            'Validated 618,090 reference ERP records across 33 operational tables.',
+            'Passed all 117 reference data integrity checks.',
+            'Identified 1,127 intentionally injected source data quality issues.',
+            'Removed 393 duplicate records and quarantined 47 records.',
+            'Validated source-to-warehouse data reconciliation.',
+            'Achieved a 94% logical-read reduction in query optimization evaluation.',
+            'Evaluated monthly demand forecasting across 60 products.',
+            'Seasonal Naive forecasting achieved an enterprise WAPE of 9.92% for 2025.',
+            'Evaluated 240 inventory replenishment policies.',
+        ],
+
+        metricGroups: [
+            {
+                title: 'Enterprise Dataset',
+
+                metrics: [
+                    {
+                        label: 'Reference ERP Records',
+                        value: '618,090',
+                    },
+                    {
+                        label: 'Operational Tables',
+                        value: '33',
+                    },
+                    {
+                        label: 'Manufacturing Facilities',
+                        value: '3',
+                    },
+                    {
+                        label: 'Finished Products',
+                        value: '60',
+                    },
+                    {
+                        label: 'Raw Materials',
+                        value: '80',
+                    },
+                    {
+                        label: 'Simulation Period',
+                        value: '3 Years',
+                    },
+                ],
+            },
+
+            {
+                title: 'Data Quality & Validation',
+
+                metrics: [
+                    {
+                        label: 'Integrity Checks Passed',
+                        value: '117/117',
+                    },
+                    {
+                        label: 'Injected Data Issues',
+                        value: '1,127',
+                    },
+                    {
+                        label: 'Duplicates Removed',
+                        value: '393',
+                    },
+                    {
+                        label: 'Quarantined Records',
+                        value: '47',
+                    },
+                    {
+                        label: 'Cleaned Records',
+                        value: '618,043',
+                    },
+                    {
+                        label: 'Data Reconciliation',
+                        value: 'PASS',
+                    },
+                ],
+            },
+
+            {
+                title: 'Data Warehouse & Optimization',
+
+                metrics: [
+                    {
+                        label: 'Dimensions',
+                        value: '17',
+                    },
+                    {
+                        label: 'Fact Tables',
+                        value: '18',
+                    },
+                    {
+                        label: 'Reference Tables',
+                        value: '3',
+                    },
+                    {
+                        label: 'Logical-Read Reduction',
+                        value: '94%',
+                    },
+                ],
+            },
+
+            {
+                title: 'Demand Forecasting & Inventory',
+
+                description:
+                    'Forecasting and replenishment evaluation using simulated manufacturing data.',
+
+                metrics: [
+                    {
+                        label: 'Products Forecasted',
+                        value: '60',
+                    },
+                    {
+                        label: 'Enterprise WAPE',
+                        value: '9.92%',
+                    },
+                    {
+                        label: 'Selected Forecast Model',
+                        value: 'Seasonal Naive',
+                    },
+                    {
+                        label: 'Inventory Policies Evaluated',
+                        value: '240',
+                    },
+                ],
+            },
+
+            {
+                title: 'Manufacturing Performance',
+
+                description:
+                    'Illustrative operational performance indicators calculated from the synthetic manufacturing dataset.',
+
+                metrics: [
+                    {
+                        label: 'IM Biyagama OEE',
+                        value: '63.17%',
+                    },
+                    {
+                        label: 'IM Katunayake OEE',
+                        value: '62.32%',
+                    },
+                    {
+                        label: 'IM Koggala OEE',
+                        value: '56.39%',
+                    },
+                    {
+                        label: 'Raw Material Inventory Turnover',
+                        value: '17.48x',
+                    },
+                    {
+                        label: 'Raw Material Inventory Days',
+                        value: '20.88',
+                    },
+                ],
+            },
+        ],
+
+        businessImpact: [
+            'Demonstrates centralized reporting across manufacturing business functions.',
+            'Supports supplier performance monitoring and procurement analysis.',
+            'Provides visibility into inventory movement, valuation and turnover.',
+            'Supports production efficiency and manufacturing cost analysis.',
+            'Demonstrates demand-driven inventory planning.',
+            'Provides a reusable analytical foundation for enterprise business intelligence.',
+            'Demonstrates how data quality controls improve reporting reliability.',
+        ],
+
+        personalContribution:
+            'Independently designed and implemented the project, including synthetic data generation, data quality pipelines, SQL Server development, dimensional modeling, business intelligence reporting, forecasting, testing and documentation.',
+
+        limitations: [
+            'The platform uses synthetic ERP data rather than confidential commercial records.',
+            'Manufacturing performance indicators represent simulated operations.',
+            'Forecasting results are specific to the generated historical dataset.',
+            'The system is a portfolio implementation rather than a live commercial ERP deployment.',
+        ],
+
+        imagePath:
+            'images/projects/enterprise-supply-chain-intelligence/cover.webp',
+
+        imageAlt:
+            'Enterprise Supply Chain Intelligence and BI Platform dashboard',
+
+        imageAvailable: false,
+
+        architectureImagePath:
+            'images/projects/enterprise-supply-chain-intelligence/architecture.png',
+
+        screenshots: [],
+
+        repoUrl:
+            'https://github.com/AnjiChathurangi/enterprise-supply-chain-intelligence',
+
+        repoEnabled: true,
+    },
+
+
+    // =========================================================
+    // MARKETING GROWTH INTELLIGENCE
+    // =========================================================
+    {
+        slug: 'marketing-growth-intelligence',
+
+        title: 'Marketing Growth Intelligence',
+
+        shortTitle: 'Marketing Growth Intelligence',
+
+        summary:
+            'An end-to-end marketing analytics platform integrating campaign performance analysis, customer attribution, predictive lead scoring, forecasting, experimentation and automated reporting.',
+
+        description:
+            'A marketing intelligence platform designed to demonstrate how data analytics, machine learning and automation can support customer acquisition and business growth. The project combines synthetic SaaS business data with Google Analytics 4 event analysis, marketing attribution, predictive lead scoring, KPI forecasting, A/B testing and automated reporting workflows.',
+
+        category: 'Data Analytics & Business Intelligence',
+
+        categories: [
+            'Data Analytics & Business Intelligence',
+            'Data Science & Machine Learning',
+            'Data Engineering',
+            'Artificial Intelligence & Research',
+        ],
+
+        projectType: 'Independent Personal Project',
+        date: 'December 2026',
+        featured: true,
+        displayOrder: 2,
+        icon: 'ChartNoAxesCombined',
+
+        tags: [
+            'Python',
+            'Pandas',
+            'SQL',
+            'BigQuery',
+            'Google Analytics 4',
+            'Machine Learning',
+            'Lead Scoring',
+            'Marketing Attribution',
+            'Time Series Forecasting',
+            'A/B Testing',
+            'FastAPI',
+            'Gemini',
+            'n8n',
+            'Automated Testing',
+            'Git',
+        ],
+
+        highlights: [
+            '1.36M+ validated synthetic SaaS records',
+            '25 interconnected data tables',
+            '4,295,584 GA4 events analyzed',
+            'Five marketing attribution models',
+            'Six-KPI forecasting framework',
+            '1.64x top-20% lead scoring lift',
+            '671 passing automated tests',
+        ],
+
+        problemStatement:
+            'Marketing teams need to understand which acquisition channels generate valuable customers, how campaign spending translates into business outcomes and where growth opportunities exist. Fragmented marketing data and manual reporting can make these decisions difficult.',
+
+        objectives: [
+            'Develop a realistic marketing and SaaS business data environment.',
+            'Analyze customer acquisition and conversion funnels.',
+            'Evaluate campaign performance across marketing channels.',
+            'Compare multiple marketing attribution approaches.',
+            'Develop predictive lead scoring models.',
+            'Forecast key marketing performance indicators.',
+            'Apply statistical experimentation and A/B testing.',
+            'Support automated analytical reporting.',
+            'Integrate AI-assisted reporting capabilities.',
+            'Validate analytical calculations and system reliability.',
+        ],
+
+        dataset: {
+            name: 'Synthetic SaaS Marketing Data & GA4 Event Data',
+
+            description:
+                'The project combines a synthetic SaaS marketing environment with Google Analytics 4 event data analyzed through BigQuery. The two data sources represent separate analytical environments.',
+
+            details: [
+                'More than 1.36 million validated synthetic SaaS records',
+                '25 interconnected synthetic data tables',
+                '36 months of synthetic business history',
+                '4,295,584 GA4 events',
+                '270,154 GA4 users',
+                '5,692 recorded purchases in the GA4 dataset',
+                '92 days of GA4 event history',
+                'Campaign, acquisition, conversion and customer performance data',
+            ],
+        },
+
+        methodology: [
+            'Marketing business requirements and KPI definition.',
+            'Campaign performance calculation and validation.',
+            'Customer acquisition and conversion funnel analysis.',
+            'UTM parameter generation and event tracking.',
+            'Google Analytics 4 event analysis using BigQuery.',
+            'Synthetic SaaS data generation and validation.',
+            'Exploratory marketing and customer behavior analysis.',
+            'Multi-model marketing attribution analysis.',
+            'Predictive lead scoring model development.',
+            'Lead scoring performance and lift evaluation.',
+            'Time series forecasting for six marketing KPIs.',
+            'Statistical experimentation and A/B testing.',
+            'AI-assisted analytical reporting.',
+            'FastAPI reporting service development.',
+            'n8n reporting workflow automation.',
+            'Automated testing and final project validation.',
+        ],
+
+        architecture: [
+            'Marketing Data & GA4 Events',
+            'Data Extraction & Validation',
+            'Analytical Data Processing',
+            'Campaign & Attribution Analytics',
+            'Lead Scoring & KPI Forecasting',
+            'Experimentation & Decision Support',
+            'AI-Assisted Reporting',
+            'FastAPI & n8n Automation',
+        ],
+
+        keyFeatures: [
+            'Multi-channel campaign performance analysis.',
+            'Cost per lead and return on advertising spend calculations.',
+            'Customer acquisition and conversion funnel analysis.',
+            'UTM campaign tracking utilities.',
+            'Google Analytics 4 event analysis through BigQuery.',
+            'Five marketing attribution models.',
+            'Predictive lead scoring.',
+            'Lead prioritization using lift analysis.',
+            'Forecasting framework covering six marketing KPIs.',
+            'Statistical A/B testing.',
+            'Gemini-assisted reporting capabilities.',
+            'FastAPI-based reporting service.',
+            'n8n automated reporting workflows.',
+            'Automated data quality and analytical validation.',
+        ],
+
+        evaluation: [
+            'Validated more than 1.36 million synthetic SaaS records.',
+            'Analyzed 4,295,584 GA4 events using BigQuery.',
+            'Generated and verified seven GA4 analytical reports.',
+            'Implemented five marketing attribution approaches.',
+            'Lead scoring achieved a ROC AUC of 0.666.',
+            'Lead scoring achieved 1.64x lift within the top 20% of ranked leads.',
+            'Implemented forecasting for six marketing KPIs.',
+            'Verified the local FastAPI reporting service.',
+            'Successfully executed the n8n reporting workflow.',
+            'Final reporting validation identified 30 ready reports and zero reports requiring review.',
+            'Passed 671 automated tests.',
+        ],
+
+        metricGroups: [
+            {
+                title: 'Synthetic Marketing Environment',
+
+                metrics: [
+                    {
+                        label: 'Validated Records',
+                        value: '1.36M+',
+                    },
+                    {
+                        label: 'Data Tables',
+                        value: '25',
+                    },
+                    {
+                        label: 'Historical Coverage',
+                        value: '36 Months',
+                    },
+                ],
+            },
+
+            {
+                title: 'Google Analytics 4 Analysis',
+
+                description:
+                    'Observed metrics from the analyzed GA4 dataset, not revenue generated by the project.',
+
+                metrics: [
+                    {
+                        label: 'Events Analyzed',
+                        value: '4,295,584',
+                    },
+                    {
+                        label: 'Users',
+                        value: '270,154',
+                    },
+                    {
+                        label: 'Purchases',
+                        value: '5,692',
+                    },
+                    {
+                        label: 'Recorded Revenue',
+                        value: '$362,165',
+                    },
+                    {
+                        label: 'Data Coverage',
+                        value: '92 Days',
+                    },
+                    {
+                        label: 'GA4 Reports',
+                        value: '7',
+                    },
+                ],
+            },
+
+            {
+                title: 'Predictive & Marketing Analytics',
+
+                metrics: [
+                    {
+                        label: 'Attribution Models',
+                        value: '5',
+                    },
+                    {
+                        label: 'Forecasted KPIs',
+                        value: '6',
+                    },
+                    {
+                        label: 'Lead Scoring ROC AUC',
+                        value: '0.666',
+                    },
+                    {
+                        label: 'Top-20% Lift',
+                        value: '1.64x',
+                    },
+                ],
+            },
+
+            {
+                title: 'System Validation & Automation',
+
+                metrics: [
+                    {
+                        label: 'Automated Tests Passed',
+                        value: '671',
+                    },
+                    {
+                        label: 'Ready Reports',
+                        value: '30',
+                    },
+                    {
+                        label: 'Reports Requiring Review',
+                        value: '0',
+                    },
+                    {
+                        label: 'Reporting API',
+                        value: 'Operational',
+                    },
+                    {
+                        label: 'n8n Workflow',
+                        value: 'Verified',
+                    },
+                ],
+            },
+        ],
+
+        businessImpact: [
+            'Supports comparison of marketing channel performance.',
+            'Demonstrates attribution-based campaign evaluation.',
+            'Supports prioritization of higher-potential sales leads.',
+            'Provides a framework for forecasting marketing performance.',
+            'Demonstrates statistical evaluation of marketing experiments.',
+            'Reduces manual reporting through workflow automation.',
+            'Demonstrates AI-assisted communication of analytical findings.',
+        ],
+
+        personalContribution:
+            'Independently developed the project, including marketing KPI calculations, data processing, GA4 analysis, attribution modeling, predictive analytics, forecasting, reporting automation, API development, testing and documentation.',
+
+        limitations: [
+            'Synthetic SaaS data does not represent actual commercial business performance.',
+            'GA4 analysis and synthetic SaaS analysis use separate datasets.',
+            'Lead scoring performance demonstrates moderate predictive discrimination and requires further validation before commercial use.',
+            'Attribution estimates do not establish causal marketing effectiveness.',
+            'Forecasting results depend on historical patterns and modeling assumptions.',
+            'The reporting service and automation workflow were validated in a local environment.',
+        ],
+
+        imagePath:
+            'images/projects/marketing-growth-intelligence/cover.webp',
+
+        imageAlt:
+            'Marketing Growth Intelligence analytics and reporting platform',
+
+        imageAvailable: false,
+
+        architectureImagePath:
+            'images/projects/marketing-growth-intelligence/architecture.png',
+
+        screenshots: [],
+
+        repoUrl:
+            'https://github.com/AnjiChathurangi/marketing-growth-intelligence',
+        repoEnabled: true,
+    },
+
+
     // =========================================================
     // 01. CUSTOMER RETENTION INTELLIGENCE PLATFORM
     // =========================================================
@@ -120,7 +760,7 @@ export const projects = [
         projectType: 'Personal Project',
         status: 'In Progress',
         featured: true,
-        displayOrder: 1,
+        displayOrder: 3,
         icon: 'BrainCircuit',
 
         tags: [
@@ -317,6 +957,8 @@ export const projects = [
         repoUrl:
             'https://github.com/AnjiChathurangi/customer-retention-intelligence',
 
+        repoEnabled: true,
+
         screenshots: [],
     },
 
@@ -343,7 +985,7 @@ export const projects = [
 
         projectType: 'Personal Project',
         featured: true,
-        displayOrder: 2,
+        displayOrder: 4,
         icon: 'Wallet',
 
         tags: [
@@ -467,6 +1109,9 @@ export const projects = [
         architectureImagePath:
             'images/projects/expense-intelligence/architecture.png',
         screenshots: [],
+        repoUrl:
+            'https://github.com/AnjiChathurangi/expense-intelligence',
+        repoEnabled: true,
     },
 
     // =========================================================
@@ -495,7 +1140,7 @@ export const projects = [
 
         projectType: 'Final-Year Research Project',
         featured: true,
-        displayOrder: 3,
+        displayOrder: 5,
         icon: 'GraduationCap',
 
         tags: [
@@ -562,7 +1207,7 @@ export const projects = [
         publicationTitle:
             'An Agentic AI-Driven Adaptive Intelligent Tutoring System Using Reinforcement Learning, Emotion-Aware Vision, and RAG-Based Content Generation.',
 
-        publicationVenue: 'IEEE ICHORA 2026',
+        publicationVenue: '2026 8th International Congress on Human-Computer Interaction, Optimization and Robotic Applications (ICHORA 2026)',
 
         doi: '10.1109/ICHORA69329.2026.11537145',
 
@@ -571,6 +1216,10 @@ export const projects = [
 
         imagePath:
             'images/projects/adaptive-intelligent-tutoring/cover.webp',
+
+        repoUrl:
+            'https://github.com/AnjiChathurangi/multimodal-ai-tutoring-system',
+        repoEnabled: true,
 
         imageAlt: 'Adaptive Intelligent Tutoring System',
         imageAvailable: false,
@@ -628,8 +1277,8 @@ export const projects = [
             'Data Science & Machine Learning',
         ],
 
-        featured: true,
-        displayOrder: 4,
+        featured: false,
+        displayOrder: 7,
         icon: 'Sprout',
 
         tags: [
@@ -723,6 +1372,10 @@ export const projects = [
         imageAvailable: false,
         architectureImagePath:
             'images/projects/smart-micro-greenhouse/architecture.png',
+
+        repoUrl:
+            'https://github.com/AnjiChathurangi/GreenHouseProject',
+        repoEnabled: true,
         screenshots: [
             {
                 imagePath:
@@ -775,8 +1428,8 @@ export const projects = [
             'Software & Web Development',
         ],
 
-        featured: true,
-        displayOrder: 5,
+        featured: false,
+        displayOrder: 8,
         icon: 'ChartNoAxesCombined',
 
         tags: [
@@ -827,7 +1480,9 @@ export const projects = [
 
         imagePath:
             'images/projects/smart-greenhouse-visual-analytics/cover.webp',
-
+        repoUrl:
+            'https://github.com/AnjiChathurangi/GreenHouseProject',
+        repoEnabled: true,
         imageAlt: 'Smart greenhouse visual analytics dashboard',
         imageAvailable: false,
         architectureImagePath:
@@ -981,7 +1636,7 @@ export const projects = [
         ],
 
         featured: false,
-        displayOrder: 7,
+        displayOrder: 9,
         icon: 'ShoppingCart',
 
         tags: [
@@ -1054,6 +1709,9 @@ export const projects = [
         architectureImagePath:
             'images/projects/product-recommendation-system/architecture.png',
         screenshots: [],
+        repoUrl:
+            'https://github.com/AnjiChathurangi/Ecommerce-Recommendation-System',
+        repoEnabled: true,
     },
 
     // =========================================================
@@ -1080,7 +1738,7 @@ export const projects = [
         ],
 
         featured: false,
-        displayOrder: 8,
+        displayOrder: 10,
         icon: 'Car',
 
         tags: [
@@ -1149,6 +1807,9 @@ export const projects = [
         architectureImagePath:
             'images/projects/road-traffic-accident-severity/architecture.png',
         screenshots: [],
+        repoUrl:
+            'https://github.com/AnjiChathurangi/Accident_Severity_Prediction',
+        repoEnabled: true,
     },
 
     // =========================================================
@@ -1172,7 +1833,7 @@ export const projects = [
         categories: ['Software & Web Development'],
 
         featured: false,
-        displayOrder: 9,
+        displayOrder: 11,
         icon: 'CalendarHeart',
 
         tags: [
@@ -1271,7 +1932,7 @@ export const projects = [
         projectType: 'Second-Year Academic Project',
         date: 'Year 2 — Semester 1',
         featured: false,
-        displayOrder: 10,
+        displayOrder: 12,
         icon: 'Package',
 
         tags: [
@@ -1349,7 +2010,7 @@ export const projects = [
         projectType: 'First-Year Academic Project',
         date: 'Year 1 — Semester 2',
         featured: false,
-        displayOrder: 11,
+        displayOrder: 13,
         icon: 'ClipboardList',
 
         tags: [

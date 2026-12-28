@@ -1,8 +1,65 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { ImageOff, ZoomIn } from 'lucide-react'
-import { isPublicImageAvailable, resolvePublicAsset } from '../../utils/assetPath'
+import { availablePublicImages } from 'virtual:public-images'
+
+import {
+    isPublicImageAvailable,
+    resolvePublicAsset,
+} from '../../utils/assetPath'
+
 import { ImageViewer } from '../common/ImageViewer'
 import { ProjectCaseStudySection } from './ProjectCaseStudySection'
+
+/**
+ * Discovers numbered project screenshots automatically.
+ * Existing screenshot metadata remains supported.
+ */
+function getProjectScreenshots(project) {
+    const directory = `images/projects/${project.slug}/screenshots/`
+
+    const screenshots = new Map()
+
+    // Preserve explicitly configured screenshots and their alt text.
+    for (const screenshot of project.screenshots || []) {
+        if (
+            screenshot?.imagePath &&
+            isPublicImageAvailable(screenshot.imagePath)
+        ) {
+            screenshots.set(screenshot.imagePath, {
+                ...screenshot,
+                alt: screenshot.alt || `${project.title} screenshot`,
+            })
+        }
+    }
+
+    // Automatically discover additional numbered screenshots.
+    for (const imagePath of availablePublicImages) {
+        if (!imagePath.startsWith(directory)) {
+            continue
+        }
+
+        const filename = imagePath.slice(directory.length)
+
+        const match = filename.match(
+            /^screenshot-(\d+)\.(webp|png|jpe?g|avif)$/i,
+        )
+
+        if (!match || screenshots.has(imagePath)) {
+            continue
+        }
+
+        screenshots.set(imagePath, {
+            imagePath,
+            alt: `${project.title} screenshot ${Number(match[1])}`,
+        })
+    }
+
+    return [...screenshots.values()].sort((a, b) =>
+        a.imagePath.localeCompare(b.imagePath, undefined, {
+            numeric: true,
+        }),
+    )
+}
 
 function GalleryImage({ screenshot, onEnlarge }) {
     const [failed, setFailed] = useState(false)
@@ -28,8 +85,6 @@ function GalleryImage({ screenshot, onEnlarge }) {
                         onEnlarge({
                             src: imageUrl,
                             alt: screenshot.alt,
-                            title: screenshot.title,
-                            caption: screenshot.caption,
                         })
                     }
                     aria-label={`Enlarge screenshot: ${screenshot.alt}`}
@@ -43,45 +98,29 @@ function GalleryImage({ screenshot, onEnlarge }) {
                         onError={() => setFailed(true)}
                         className="aspect-video w-full bg-bg object-contain transition-opacity group-hover:opacity-95"
                     />
+
                     <span className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-md border border-border bg-surface/90 px-2 py-1 font-mono text-[11px] text-text-primary shadow-xs">
                         <ZoomIn size={12} aria-hidden="true" />
                         <span>Enlarge</span>
                     </span>
                 </button>
             )}
-
-            {screenshot.title || screenshot.caption ? (
-                <figcaption className="border-t border-border p-4">
-                    {screenshot.title ? (
-                        <p className="font-medium text-text-primary">
-                            {screenshot.title}
-                        </p>
-                    ) : null}
-
-                    {screenshot.caption ? (
-                        <p className="mt-2 text-sm leading-relaxed text-text-secondary">
-                            {screenshot.caption}
-                        </p>
-                    ) : null}
-                </figcaption>
-            ) : null}
         </figure>
     )
 }
 
 /**
- * Optional screenshot gallery with build-time availability filtering,
- * graceful image fallback, and accessible enlargement viewer.
+ * Automatic screenshot gallery with accessible image enlargement.
+ * Empty galleries are omitted entirely.
  */
-export function ProjectGallery({ screenshots = [] }) {
+export function ProjectGallery({ project }) {
     const [activeImage, setActiveImage] = useState(null)
 
-    const validScreenshots = screenshots.filter(
-        (item) =>
-            item?.imagePath &&
-            item?.alt &&
-            isPublicImageAvailable(item.imagePath),
-    )
+    const closeImage = useCallback(() => {
+        setActiveImage(null)
+    }, [])
+
+    const validScreenshots = getProjectScreenshots(project)
 
     if (validScreenshots.length === 0) {
         return null
@@ -91,12 +130,11 @@ export function ProjectGallery({ screenshots = [] }) {
         <ProjectCaseStudySection
             id="project-gallery"
             title="Project Gallery"
-            description="Screenshots and visual examples from the project implementation."
         >
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                {validScreenshots.map((screenshot, index) => (
+                {validScreenshots.map((screenshot) => (
                     <GalleryImage
-                        key={`${index}-${screenshot.imagePath}`}
+                        key={screenshot.imagePath}
                         screenshot={screenshot}
                         onEnlarge={setActiveImage}
                     />
@@ -107,9 +145,7 @@ export function ProjectGallery({ screenshots = [] }) {
                 isOpen={Boolean(activeImage)}
                 src={activeImage?.src || ''}
                 alt={activeImage?.alt || ''}
-                title={activeImage?.title}
-                caption={activeImage?.caption}
-                onClose={() => setActiveImage(null)}
+                onClose={closeImage}
             />
         </ProjectCaseStudySection>
     )

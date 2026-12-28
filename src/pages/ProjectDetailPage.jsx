@@ -569,7 +569,8 @@ export function ProjectDetailPage() {
 
             {/* Project images */}
             <ProjectGallery
-              screenshots={project.screenshots}
+              key={project.slug}
+              project={project}
             />
 
             {/* Limitations */}
