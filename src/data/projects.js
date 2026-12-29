@@ -736,6 +736,249 @@ export const projects = [
 
 
     // =========================================================
+    // MARKETING GROWTH INTELLIGENCE PLATFORM
+    // =========================================================
+    {
+        "slug": "marketing-growth-intelligence",
+        "title": "Marketing Growth Intelligence Platform",
+        "shortTitle": "Marketing Growth Intelligence",
+        "summary": "End-to-end B2B SaaS growth analytics combining marketing performance, CRM and SaaS KPIs, predictive lead scoring, forecasting, business intelligence and AI-assisted decision support.",
+        "description": "A completed personal portfolio simulation for IM Cloud Technologies, a fictional B2B SaaS company. The platform integrates a reproducible, validated synthetic marketing and customer dataset with SQL analytics, statistical experiments, explainable machine learning, dashboards, automated reporting and evidence-backed quarterly growth planning. Independent GA4, BigQuery and Oracle FreeSQL exercises demonstrate additional analytics and database skills.",
+        "category": "Data Analytics & Business Intelligence",
+        "categories": [
+            "Data Analytics & Business Intelligence",
+            "Data Science & Machine Learning",
+            "Data Engineering"
+        ],
+        "projectType": "Personal Project (simulated business)",
+        "status": "Completed",
+        "date": "December 2026",
+        "featured": true,
+        "displayOrder": 0,
+        "icon": "ChartNoAxesCombined",
+        "tags": [
+            "Python",
+            "Pandas",
+            "NumPy",
+            "SQL",
+            "PostgreSQL",
+            "Parquet",
+            "Oracle SQL/PLSQL (FreeSQL)",
+            "GA4",
+            "BigQuery",
+            "Power BI",
+            "DAX",
+            "Looker Studio",
+            "Streamlit",
+            "Scikit-learn",
+            "XGBoost",
+            "SHAP",
+            "SciPy",
+            "FastAPI",
+            "n8n",
+            "Google Gemini",
+            "Git",
+            "Pytest"
+        ],
+        "highlights": [
+            "25 tables and 1,366,377 validated synthetic records",
+            "Ten-page Power BI dashboard and ten-page Streamlit dashboard",
+            "Five reconciled multi-touch attribution models",
+            "Ten A/B tests and six-KPI forecasts",
+            "671 passing automated tests and 19 release checks"
+        ],
+        "problemStatement": "A marketing team must connect acquisition, website engagement, CRM, campaign investment and recurring revenue to identify growth opportunities, measure performance and prioritize decisions. Disconnected reporting obscures conversion bottlenecks and channel efficiency.",
+        "objectives": [
+            "Validate and integrate acquisition, campaign, CRM, customer and SaaS data.",
+            "Define measurable funnel, attribution, marketing, financial and retention KPIs.",
+            "Evaluate growth experiments and predict lead conversion using time-aware validation.",
+            "Forecast business performance and compare constrained budget scenarios.",
+            "Deliver dashboards, automated briefings and evidence-backed management recommendations."
+        ],
+        "dataset": {
+            "name": "IM Cloud Technologies — synthetic B2B SaaS data",
+            "description": "Reproducible synthetic business history from January 2023 to December 2025, with a Q1 2026 planning simulation. Separate GA4 demo and public BigQuery event exercises are not merged with the synthetic company data.",
+            "details": [
+                "25 relational tables; 1,366,377 clean records",
+                "150,000 website sessions, 15,000 leads, 6,000 opportunities and 2,500 customers",
+                "59 integrity checks; 25 duplicates removed, 60 corrections, 30 quarantined rows",
+                "50,000 randomized simulated experiment assignments across ten experiments",
+                "Separate BigQuery public GA4 event exercise: 4,295,584 events over 92 days (2020–2021)"
+            ]
+        },
+        "methodology": [
+            "Generated relational synthetic data and injected controlled data-quality issues.",
+            "Validated primary and foreign keys, corrected source issues, quarantined invalid data and reconciled financial totals.",
+            "Loaded cleaned Parquet data into PostgreSQL; created SQL views, CTEs and window-function analyses.",
+            "Analyzed acquisition, customer journeys, marketing efficiency, five attribution models, recurring revenue, churn, cohorts, SEO, email, social and competitor signals.",
+            "Evaluated ten A/B experiments with two-proportion tests, confidence intervals, Holm correction and sample-size planning.",
+            "Engineered point-in-time lead features; used chronological partitions, probability evaluation, XGBoost, capacity-based ranking and grouped SHAP.",
+            "Compared naive, moving-average, seasonal and linear-trend forecast baselines using expanding-window backtests and a held-out quarter.",
+            "Implemented Isolation Forest monitoring, budget variance alerts and constrained budget reallocation scenarios.",
+            "Delivered Power BI, Looker Studio and Streamlit reports with a FastAPI briefing service and tested n8n workflow execution.",
+            "Validated Gemini-assisted ranking against locally generated evidence; required human review before interventions."
+        ],
+        "architecture": [
+            "GA4 / BigQuery exercises and synthetic marketing & CRM sources",
+            "Python generation, validation, Parquet and quarantine",
+            "PostgreSQL relational storage and analytics views",
+            "KPI reporting, statistical experiments and ML models",
+            "Power BI, Looker Studio and Streamlit dashboards",
+            "FastAPI briefings, n8n automation and Gemini recommendation ranking",
+            "Quarterly growth plan and release validation"
+        ],
+        "keyFeatures": [
+            "Marketing channel, campaign, customer journey and full-funnel performance analysis.",
+            "First-touch, last-touch, linear, time-decay and position-based attribution with financial reconciliation.",
+            "CRM/SaaS metrics including CAC, MRR, churn, customer cohorts and payment recovery scenarios.",
+            "Email, SEO, social and competitive intelligence.",
+            "A/B testing with multiple-comparison correction and rollout planning.",
+            "Temporally validated lead scoring and SHAP explanations.",
+            "Multi-KPI forecasting, risk detection and constrained resource allocation.",
+            "Ten-page Power BI report, Looker Studio PDF, Streamlit dashboard and local FastAPI reporting.",
+            "n8n workflow with manual and scheduled test execution; daily schedule configured.",
+            "Gemini-ranked management recommendations that preserve validated evidence."
+        ],
+        "evaluation": [
+            "671 automated tests passed with warnings treated as errors; 19/19 release checks passed.",
+            "All five attribution models reconcile to $15,685,501 in historical simulated collections.",
+            "Three of ten experiments were significant after Holm correction and identified as simulated rollout candidates.",
+            "Held-out XGBoost ROC AUC: 0.66573; average precision: 0.26074. The top-20% sales review policy identified 120 converters among 416 selected test leads (1.64× random-selection lift).",
+            "Scored 615 pending synthetic leads; 123 high-priority leads designated for human review.",
+            "Forecast comparison covered six targets and four candidate methods; two held-out target models underperformed a naive benchmark.",
+            "Gemini returned eight validated ranked recommendations. No recommendation was automatically implemented."
+        ],
+        "metricGroups": [
+            {
+                "title": "Data and quality",
+                "metrics": [
+                    {
+                        "label": "Clean synthetic records",
+                        "value": "1,366,377"
+                    },
+                    {
+                        "label": "Relational tables",
+                        "value": "25"
+                    },
+                    {
+                        "label": "Integrity checks",
+                        "value": "59"
+                    },
+                    {
+                        "label": "Automated tests passed",
+                        "value": "671"
+                    },
+                    {
+                        "label": "Release checks passed",
+                        "value": "19/19"
+                    }
+                ]
+            },
+            {
+                "title": "Held-out lead-scoring performance",
+                "description": "Evaluation on a chronological test partition of simulated leads. Lift reflects ranking performance, not an intervention effect.",
+                "metrics": [
+                    {
+                        "label": "ROC AUC",
+                        "value": "0.666"
+                    },
+                    {
+                        "label": "Average precision",
+                        "value": "0.261"
+                    },
+                    {
+                        "label": "Top-20% ranking lift",
+                        "value": "1.64×"
+                    },
+                    {
+                        "label": "Pending leads scored",
+                        "value": "615"
+                    },
+                    {
+                        "label": "High priority",
+                        "value": "123"
+                    }
+                ]
+            },
+            {
+                "title": "Growth analytics",
+                "description": "Results from a fictional B2B SaaS simulation.",
+                "metrics": [
+                    {
+                        "label": "Attribution models",
+                        "value": "5"
+                    },
+                    {
+                        "label": "Experiment assignments",
+                        "value": "50,000"
+                    },
+                    {
+                        "label": "Holm-adjusted rollout candidates",
+                        "value": "3"
+                    },
+                    {
+                        "label": "Forecast KPIs",
+                        "value": "6"
+                    },
+                    {
+                        "label": "Power BI report pages",
+                        "value": "10"
+                    }
+                ]
+            },
+            {
+                "title": "Illustrative quarterly plan",
+                "description": "Model-based Q1 2026 scenarios, not actual realized business outcomes.",
+                "metrics": [
+                    {
+                        "label": "Baseline and proposed budget",
+                        "value": "$72,337.02"
+                    },
+                    {
+                        "label": "Reallocation",
+                        "value": "$3,555.62"
+                    },
+                    {
+                        "label": "Estimated additional leads",
+                        "value": "+47.50"
+                    },
+                    {
+                        "label": "Estimated additional customers",
+                        "value": "+7.67"
+                    }
+                ]
+            }
+        ],
+        "businessImpact": [
+            "Demonstrates how to quantify acquisition efficiency, retention, attribution sensitivity and conversion bottlenecks.",
+            "Shows how statistical experiments and forecast uncertainty can inform staged marketing decisions.",
+            "Demonstrates capacity-constrained sales prioritization, monitored budget scenarios and human-reviewed action planning."
+        ],
+        "assumptions": [
+            "All IM Cloud business data and planning outcomes are synthetic.",
+            "Quarterly scenarios assume historical estimated efficiency and are not causal or guaranteed.",
+            "Management recommendations require approval and follow-up measurement."
+        ],
+        "personalContribution": "Designed and implemented the end-to-end portfolio simulation, Python and SQL analysis, reporting, machine learning evaluation, automation and verification.",
+        "limitations": [
+            "Synthetic data limits external validity; no commercial impact is claimed.",
+            "Attribution allocates credit and does not prove channel incrementality.",
+            "The lead-scoring model has moderate discrimination and misses some converters.",
+            "Two held-out forecasts underperformed the naive benchmark; only 36 historical monthly observations were available.",
+            "The n8n workflow was tested locally, not deployed as a continuously monitored production schedule."
+        ],
+        "futureImprovements": [
+            "Integrate authorized live marketing and CRM data sources.",
+            "Validate incremental impact through controlled real-world experiments.",
+            "Improve weaker forecasts and monitor lead-scoring drift.",
+            "Deploy monitored scheduling and alerting in a production environment."
+        ],
+        "imageAvailable": false,
+        "repoEnabled": false,
+        "screenshots": []
+    },
+
+    // =========================================================
     // 01. CUSTOMER RETENTION INTELLIGENCE PLATFORM
     // =========================================================
     {
